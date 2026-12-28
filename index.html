@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hobbies</title>
+<meta name="description" content="Filmes, séries, jogos e animes que eu vi, estou vendo e quero ver, com a minha nota.">
+<script>
+  // Aplica o tema antes de pintar, pra não piscar.
+  (function () {
+    var tema = null;
+    try { tema = localStorage.getItem('hobbies-tema'); } catch (e) {}
+    if (tema !== 'light' && tema !== 'dark') tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = tema;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Hobbies</h1>
+    <svg class="orn" viewBox="0 0 132 12" aria-hidden="true">
+      <path d="M4 6 H52 M80 6 H128" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".55"/>
+      <path d="M66 0.5 C66.8 4.2 67.8 5.2 71.5 6 C67.8 6.8 66.8 7.8 66 11.5 C65.2 7.8 64.2 6.8 60.5 6 C64.2 5.2 65.2 4.2 66 0.5 Z" fill="currentColor"/>
+    </svg>
+    <nav class="abas" role="tablist" aria-label="Seções"></nav>
+    <button id="adicionar" class="adicionar" type="button" hidden>+ Adicionar</button>
+  </header>
+
+  <main id="lista" aria-live="polite"></main>
+
+  <footer>
+    <h3>Como eu dou nota</h3>
+    <div id="escala" class="escala"></div>
+    <div class="rodape-botoes">
+      <button id="tema" class="tema" type="button"></button>
+      <button id="entrar" class="link-entrar" type="button">Entrar</button>
+    </div>
+  </footer>
+</div>
+
+<div id="aviso" class="aviso" role="status" hidden></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
