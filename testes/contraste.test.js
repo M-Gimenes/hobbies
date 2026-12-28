@@ -42,3 +42,21 @@ const reprovados = (tema) => PARES
 
 teste('contraste AA no tema claro', () => igual(reprovados(claro), []));
 teste('contraste AA no tema escuro', () => igual(reprovados(escuro), []));
+
+teste('contraste AA das cores de cada seção, nos dois temas', () => {
+  const falhas = [];
+  for (const secao of ['filmes', 'series', 'jogos', 'animes']) {
+    for (const [nomeTema, tema, seletor] of [
+      ['claro', claro, `body[data-secao="${secao}"] {`],
+      ['escuro', escuro, `:root[data-theme="dark"] body[data-secao="${secao}"] {`],
+    ]) {
+      if (!css.includes(seletor)) { falhas.push(`${secao}/${nomeTema}: sem cor definida`); continue; }
+      const t = { ...tema, ...tokens(seletor.slice(0, -2)) };
+      for (const [texto, fundo] of [['accent', 'bg'], ['on-accent', 'accent'], ['t6', 't6-bg']]) {
+        const razao = contraste(cor(t, texto), cor(t, fundo));
+        if (razao < 4.5) falhas.push(`${secao}/${nomeTema}: --${texto} em --${fundo} ${razao.toFixed(2)}`);
+      }
+    }
+  }
+  igual(falhas, []);
+});

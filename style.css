@@ -1,5 +1,8 @@
 /* Hobbies — visual do molde 1 */
 
+/* Registrada pra cor da aba mudar com transição suave. */
+@property --accent { syntax: '<color>'; inherits: true; initial-value: #2343dd; }
+
 :root, :root[data-theme="light"] {
   --bg: #fafaf8; --ink: #1b1d2a; --muted: #6e7182; --line: #e7e7ec; --soft: #eef0fb;
   --accent: #2343dd; --on-accent: #ffffff;
@@ -29,8 +32,20 @@
 body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: "Figtree", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
-  transition: background .25s, color .25s;
+  transition: background .25s, color .25s, --accent .45s;
+  /* Repetidas aqui pra seguirem a cor da aba (definida no body). */
+  --t6-bg: var(--accent); --t6: var(--on-accent);
 }
+
+/* Cada aba tem sua cor */
+body[data-secao="filmes"] { --accent: #b45309; }
+body[data-secao="series"] { --accent: #7c3aed; }
+body[data-secao="jogos"] { --accent: #2343dd; }
+body[data-secao="animes"] { --accent: #be185d; }
+:root[data-theme="dark"] body[data-secao="filmes"] { --accent: #f6b26b; }
+:root[data-theme="dark"] body[data-secao="series"] { --accent: #b9a0ff; }
+:root[data-theme="dark"] body[data-secao="jogos"] { --accent: #8c9cff; }
+:root[data-theme="dark"] body[data-secao="animes"] { --accent: #f58fbb; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 [hidden] { display: none !important; }
@@ -40,20 +55,31 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 /* Topo */
 header { text-align: center; }
 h1 {
-  margin: 0; line-height: 1;
+  width: fit-content; margin: 0 auto; line-height: 1;
+  background: linear-gradient(90deg, var(--ink) 40%, var(--accent) 140%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
   font-family: "Fraunces", serif; font-size: 50px; font-weight: 620; letter-spacing: -.015em;
   font-variation-settings: var(--fr), "opsz" 144;
 }
-.orn { display: block; width: 132px; height: 12px; margin: 18px auto 0; color: var(--accent); }
+.orn { display: block; width: 132px; height: 12px; margin: 18px auto 0; color: var(--accent); overflow: visible; }
+.orn path { transform-box: view-box; transform-origin: 66px 6px; }
+.orn path:first-child { animation: linha .8s .1s cubic-bezier(.3, .7, .2, 1) backwards; }
+.orn path:last-child { animation: brilho 1.1s .25s cubic-bezier(.3, .7, .2, 1) backwards; transition: transform 1.1s cubic-bezier(.3, .7, .2, 1); }
+h1:hover + .orn path:last-child, .orn:hover path:last-child { transform: rotate(180deg); }
+@keyframes linha { from { transform: scaleX(0); opacity: 0; } }
+@keyframes brilho { from { transform: scale(0) rotate(-180deg); opacity: 0; } }
 
-.abas { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: 28px auto 0; }
+.abas { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 28px; margin: 28px auto 0; }
 .abas button {
   background: none; border: 0; padding: 4px 1px; color: var(--muted);
   font-family: "Fraunces", serif; font-size: 19px; font-variation-settings: var(--fr), "opsz" 24;
-  border-bottom: 2px solid transparent;
+  border-bottom: 2px solid transparent; transition: color .2s;
 }
 .abas button:hover { color: var(--ink); }
-.abas button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.abas button[aria-selected="true"] { color: var(--accent); }
+/* Sublinhado que desliza até a aba ativa (posição vem do app.js) */
+.indicador { position: absolute; left: 0; top: 0; width: 0; height: 2px; border-radius: 2px; background: var(--accent); pointer-events: none; }
+.abas.pronto .indicador { transition: transform .35s cubic-bezier(.3, .7, .2, 1), width .35s cubic-bezier(.3, .7, .2, 1); }
 
 .adicionar {
   margin-top: 22px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 999px;
@@ -61,10 +87,62 @@ h1 {
 }
 .adicionar:hover { border-color: var(--muted); }
 
+/* Números da aba */
+.resumo { margin: 30px 0 0; }
+.numeros { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 34px; }
+.numeros span { font-size: 14px; color: var(--muted); text-align: center; }
+.numeros b {
+  display: block; color: var(--ink);
+  font: 600 34px/1.05 "Fraunces", serif; font-variation-settings: var(--fr), "opsz" 72;
+}
+.barra { display: flex; gap: 3px; height: 8px; max-width: 420px; margin: 18px auto 0; }
+.barra span { flex-basis: 0; min-width: 6px; border-radius: 999px; }
+.barra .b1 { background: var(--t1); }
+.barra .b2 { background: var(--t2); }
+.barra .b3 { background: var(--t3); }
+.barra .b4 { background: var(--t4); }
+.barra .b5 { background: var(--t5); }
+.barra .b6 { background: var(--accent); }
+
+/* Busca */
+.busca { position: relative; margin: 32px 0 0; }
+.busca svg { position: absolute; left: 15px; top: 50%; width: 17px; height: 17px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.busca input {
+  width: 100%; padding: 12px 44px 12px 42px; border: 1px solid var(--line); border-radius: 999px;
+  background: var(--bg); color: var(--ink); font: 16px "Figtree", sans-serif;
+  -webkit-appearance: none; appearance: none; transition: border-color .2s, box-shadow .2s;
+}
+.busca input::placeholder { color: var(--muted); opacity: 1; }
+.busca input:hover { border-color: var(--line-forte); }
+.busca input:focus-visible { outline: none; border-radius: 999px; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.limpar {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px;
+  border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 20px; line-height: 1;
+}
+.limpar:hover { background: var(--soft); color: var(--ink); }
+mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; margin: 0 -1px; }
+.tambem { margin: 18px 0 0; text-align: center; font-size: 14px; color: var(--muted); }
+.tambem button { padding: 2px 3px; border: 0; background: none; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
 /* Lista */
-.lista { list-style: none; margin: 36px 0 0; padding: 0; }
-.item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.lista { list-style: none; margin: 18px 0 0; padding: 0; }
+.item { position: relative; isolation: isolate; display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .item:last-child { border-bottom: 0; }
+/* Fundo da linha: acende ao passar o mouse; os perfeitos têm um brilho da cor da aba */
+.item::before {
+  content: ""; position: absolute; inset: 4px -12px; z-index: -1; border-radius: 12px;
+  background: var(--soft); opacity: 0; transition: opacity .2s;
+}
+.item:has(.n6)::before { opacity: 1; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 11%, transparent), transparent 80%); }
+.item:has(.n6) .titulo { font-weight: 560; }
+@media (hover: hover) {
+  .item:hover::before { opacity: 1; }
+  .item:has(.n6):hover::before { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 18%, transparent), var(--soft) 80%); }
+}
+.lista.animar .item { animation: entrar .5s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(var(--i, 0) * 22ms); }
+@keyframes entrar { from { opacity: 0; transform: translateY(10px); } }
 .titulo {
   flex: 1; min-width: 0; overflow-wrap: anywhere; color: inherit; text-decoration: none;
   font-family: "Fraunces", serif; font-size: 19px; font-weight: 450; line-height: 1.3;
@@ -75,7 +153,7 @@ h1 {
 /* Duas etiquetas do mesmo tamanho, em colunas fixas: status e nota */
 .meta { display: grid; grid-template-columns: 96px 96px; gap: 8px; align-items: center; flex: none; }
 .status, .nota {
-  font-size: 13px; font-weight: 600; line-height: 1.2; padding: 4px 6px 5px;
+  font-size: 11.5px; font-weight: 600; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px 5px;
   border: 1px solid transparent; border-radius: 999px; white-space: nowrap; text-align: center;
 }
 .meta .status { grid-column: 1; border-color: var(--line-forte); color: var(--ink); }
@@ -94,7 +172,7 @@ h1 {
 }
 .editar:hover { color: var(--ink); background: var(--soft); }
 
-.vazio { margin-top: 56px; text-align: center; color: var(--muted); }
+.vazio { margin-top: 48px; text-align: center; color: var(--muted); }
 
 /* Rodapé */
 footer { margin-top: 64px; text-align: center; }
@@ -123,7 +201,6 @@ dialog {
 dialog[open] { animation: abrir .18s ease-out; }
 dialog::backdrop { background: rgba(10, 11, 20, .45); }
 @keyframes abrir { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
 
 dialog h2 {
   margin: 0 0 6px; text-align: center;
@@ -147,7 +224,7 @@ dialog h2 {
 .pilula span { display: inline-block; padding: 6px 13px 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; line-height: 1.2; }
 .pilula:hover span { border-color: var(--muted); }
 .pilula input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.pilula-nota span.nota { min-width: 0; border-color: transparent; font-size: 13px; }
+.pilula-nota span.nota { min-width: 0; border-color: transparent; font-size: 12px; }
 .pilula-nota input:checked + span.nota { outline: 2px solid var(--ink); outline-offset: 2px; }
 .pilulas:has(input:checked) .pilula-nota input:not(:checked) + span { opacity: .5; }
 .pilula-nota input:checked + span.n1 { background: var(--t1-bg); color: var(--t1); }
@@ -175,5 +252,13 @@ dialog h2 {
   .abas { gap: 6px 22px; }
   .item { gap: 10px; }
   .meta { grid-template-columns: 84px 84px; gap: 6px; }
-  .status, .nota { font-size: 12px; }
+  .status, .nota { font-size: 10.5px; letter-spacing: .04em; padding-inline: 4px; }
+  .numeros { gap: 6px 26px; }
+  .numeros b { font-size: 28px; }
+  .busca { margin-top: 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open], .lista.animar .item, .orn path { animation: none; }
+  .abas.pronto .indicador, .orn path:last-child, .item::before { transition: none; }
 }

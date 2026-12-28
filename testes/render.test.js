@@ -1,5 +1,5 @@
 import { teste, igual, verdade } from './mini.js';
-import { htmlSecao, htmlResumo, escapar } from '../js/render.js';
+import { htmlSecao, htmlResumo, htmlTambem, escapar } from '../js/render.js';
 
 const doc = (html) => new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
 const it = (o) => ({ id: 'x', nome: 'Hades', secao: 'jogos', status: 'terminei', nota: 5, criadoEm: '2026-12-27T22:00:00Z', ...o });
@@ -78,4 +78,12 @@ teste('resumo: números com singular/plural e barra só de leitura', () => {
   igual(segs.map(s => [s.className, s.style.flexGrow]), [['b6', '2'], ['b5', '5'], ['b1', '1']]);
   igual(d2.querySelectorAll('.barra button, .barra a').length, 0);
   igual(d2.querySelector('.barra').getAttribute('aria-label'), 'Notas: 2 perfeito, 5 ótimo, 1 péssimo');
+});
+
+teste('também tem em: um botão por seção, com "e" no fim', () => {
+  igual(htmlTambem([]), '');
+  const d = doc(htmlTambem([{ id: 'animes', nome: 'Animes', total: 2 }, { id: 'filmes', nome: 'Filmes', total: 1 }, { id: 'series', nome: 'Séries', total: 3 }]));
+  igual(d.body.textContent, 'Também tem em Animes (2), Filmes (1) e Séries (3).');
+  igual([...d.querySelectorAll('button[data-ir]')].map(b => b.dataset.ir), ['animes', 'filmes', 'series']);
+  igual(doc(htmlTambem([{ id: 'animes', nome: 'Animes', total: 1 }])).body.textContent, 'Também tem em Animes (1).');
 });

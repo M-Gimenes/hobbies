@@ -31,7 +31,16 @@
     <button id="adicionar" class="adicionar" type="button" hidden>+ Adicionar</button>
   </header>
 
+  <div id="resumo" class="resumo" hidden></div>
+
+  <div class="busca" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="busca" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar pelo nome" placeholder="Buscar">
+    <button id="limpar-busca" class="limpar" type="button" aria-label="Limpar busca" hidden>×</button>
+  </div>
+
   <main id="lista" aria-live="polite"></main>
+  <p id="tambem" class="tambem" hidden></p>
 
   <footer>
     <div class="rodape-botoes">

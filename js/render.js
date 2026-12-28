@@ -52,3 +52,10 @@ export function htmlResumo(resumo, secaoId) {
     + '</div>';
   return numeros + barra;
 }
+
+export function htmlTambem(outras) {
+  if (!outras.length) return '';
+  const botoes = outras.map(s => `<button type="button" data-ir="${escapar(s.id)}">${escapar(s.nome)} (${s.total})</button>`);
+  const ultima = botoes.pop();
+  return `Também tem em ${botoes.length ? botoes.join(', ') + ' e ' : ''}${ultima}.`;
+}

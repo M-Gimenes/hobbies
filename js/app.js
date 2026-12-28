@@ -1,6 +1,6 @@
 // Ponto de entrada: carrega os dados, desenha as abas e a lista, e liga a edição.
-import { SECOES, primeiraSecaoComItens, adicionarItem, atualizarItem, removerItem, mensagemCommit } from './regras.js';
-import { htmlSecao } from './render.js';
+import { SECOES, primeiraSecaoComItens, adicionarItem, atualizarItem, removerItem, mensagemCommit, outrasSecoes, resumoSecao } from './regras.js';
+import { htmlSecao, htmlResumo, htmlTambem } from './render.js';
 import { validarToken, lerDados, salvarMudanca, ErroChave } from './github.js';
 import { abrirFormulario } from './formulario.js';
 
@@ -9,7 +9,7 @@ const $ = (sel) => document.querySelector(sel);
 const CHAVE_TOKEN = 'hobbies-token';
 const CHAVE_TEMA = 'hobbies-tema';
 
-const estado = { itens: [], secao: 'filmes', token: lerGuardado(CHAVE_TOKEN) };
+const estado = { itens: [], secao: 'filmes', token: lerGuardado(CHAVE_TOKEN), busca: '', animouInicio: false };
 
 const ICONE_LUA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>';
 const ICONE_SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>';
@@ -39,21 +39,87 @@ function secaoDoEndereco() {
   return SECOES.some(s => s.id === id) ? id : null;
 }
 
-function mostrar() {
+// Desenha a aba atual. A lista entra em cascata só ao abrir a página e ao trocar de aba.
+function mostrar(trocouDeAba = false) {
   estado.secao = secaoDoEndereco() ?? primeiraSecaoComItens(estado.itens);
-  document.querySelectorAll('.abas button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.secao === estado.secao)));
-  $('#lista').innerHTML = htmlSecao(estado.itens, estado.secao, { logado: Boolean(estado.token) });
+  const secao = SECOES.find(s => s.id === estado.secao);
+  document.body.dataset.secao = secao.id;
+  document.querySelectorAll('.abas button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.secao === secao.id)));
+  posicionarIndicador();
+
+  const resumo = resumoSecao(estado.itens, secao.id);
+  $('#resumo').innerHTML = resumo.total ? htmlResumo(resumo, secao.id) : '';
+  $('#resumo').hidden = !resumo.total;
+
+  $('#lista').innerHTML = htmlSecao(estado.itens, secao.id, { logado: Boolean(estado.token), busca: estado.busca });
+  const primeiraVez = !estado.animouInicio && estado.itens.length > 0;
+  if (trocouDeAba || primeiraVez) $('#lista .lista')?.classList.add('animar');
+  if (estado.itens.length) estado.animouInicio = true;
+
+  const tambem = htmlTambem(outrasSecoes(estado.itens, estado.busca, secao.id));
+  $('#tambem').innerHTML = tambem;
+  $('#tambem').hidden = !tambem;
+  $('#busca').placeholder = `Buscar em ${secao.nome}`;
+  $('#limpar-busca').hidden = !estado.busca;
+
   $('#adicionar').hidden = !estado.token;
   $('#entrar').textContent = estado.token ? 'Sair' : 'Entrar';
 }
 
+// Põe o sublinhado embaixo da aba ativa. Só desliza depois da primeira vez.
+function posicionarIndicador() {
+  const ativa = $('.abas button[aria-selected="true"]');
+  const linha = $('.abas .indicador');
+  if (!ativa || !linha) return;
+  linha.style.width = `${ativa.offsetWidth}px`;
+  linha.style.transform = `translate(${ativa.offsetLeft}px, ${ativa.offsetTop + ativa.offsetHeight - 2}px)`;
+  if (!$('.abas').classList.contains('pronto')) {
+    void linha.offsetWidth;
+    $('.abas').classList.add('pronto');
+  }
+}
+
 function montarAbas() {
-  $('.abas').innerHTML = SECOES.map(s => `<button type="button" role="tab" data-secao="${s.id}">${s.nome}</button>`).join('');
+  $('.abas').innerHTML = SECOES.map(s => `<button type="button" role="tab" data-secao="${s.id}">${s.nome}</button>`).join('')
+    + '<span class="indicador" aria-hidden="true"></span>';
   $('.abas').addEventListener('click', (e) => {
     const botao = e.target.closest('button[data-secao]');
     if (botao) location.hash = botao.dataset.secao;
   });
-  window.addEventListener('hashchange', mostrar);
+  window.addEventListener('hashchange', () => mostrar(true));
+  window.addEventListener('resize', posicionarIndicador);
+  document.fonts?.ready.then(posicionarIndicador);
+}
+
+function ligarBusca() {
+  const campo = $('#busca');
+  const buscar = (texto) => {
+    campo.value = texto;
+    estado.busca = texto;
+    mostrar();
+  };
+  campo.addEventListener('input', () => buscar(campo.value));
+  campo.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && campo.value) {
+      e.preventDefault();
+      buscar('');
+    }
+  });
+  $('#limpar-busca').addEventListener('click', () => {
+    buscar('');
+    campo.focus();
+  });
+  $('#tambem').addEventListener('click', (e) => {
+    const botao = e.target.closest('button[data-ir]');
+    if (botao) location.hash = botao.dataset.ir;
+  });
+  // Tecla / vai direto pra busca (fora de campos e diálogos).
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.closest?.('input, textarea, select, [contenteditable]') || document.querySelector('dialog[open]')) return;
+    e.preventDefault();
+    campo.focus();
+  });
 }
 
 function aplicarTema(tema, salvar) {
@@ -164,6 +230,7 @@ function ligarEntrar() {
 }
 
 montarAbas();
+ligarBusca();
 ligarEntrar();
 aplicarTema(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
 $('#tema').addEventListener('click', () => aplicarTema(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
