@@ -7,6 +7,13 @@ const ERRO_CHAVE = 'Sua chave do GitHub não funcionou. Entre de novo com uma ch
 const ERRO_REDE = 'Não consegui falar com o GitHub. Confira a internet e tente de novo.';
 const ERRO_CONFLITO = 'Recarregue a página e tente de novo.';
 
+export class ErroChave extends Error {
+  constructor() {
+    super(ERRO_CHAVE);
+    this.name = 'ErroChave';
+  }
+}
+
 export class ErroConflito extends Error {
   constructor() {
     super(ERRO_CONFLITO);
@@ -43,7 +50,7 @@ async function chamar(fetchFn, url, opcoes) {
   } catch (e) {
     throw new Error(ERRO_REDE);
   }
-  if (resposta.status === 401 || resposta.status === 403) throw new Error(ERRO_CHAVE);
+  if (resposta.status === 401 || resposta.status === 403) throw new ErroChave();
   return resposta;
 }
 

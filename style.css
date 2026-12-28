@@ -123,6 +123,67 @@ footer h3 {
   font-size: 14px; font-weight: 500; box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
 }
 
+/* Diálogos */
+dialog {
+  width: min(440px, 100% - 24px); max-height: calc(100% - 24px); overflow: auto;
+  padding: 26px 22px 20px; border: 1px solid var(--line); border-radius: 16px;
+  background: var(--bg); color: var(--ink);
+}
+dialog[open] { animation: abrir .18s ease-out; }
+dialog::backdrop { background: rgba(10, 11, 20, .45); }
+@keyframes abrir { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+
+dialog h2 {
+  margin: 0 0 6px; text-align: center;
+  font-family: "Fraunces", serif; font-weight: 560; font-size: 27px; font-variation-settings: var(--fr), "opsz" 72;
+}
+.explica { margin: 6px 0 0; text-align: center; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.explica a { color: var(--accent); }
+
+.campo { display: block; margin: 18px 0 0; padding: 0; border: 0; min-width: 0; }
+.rotulo { display: block; margin: 0 0 8px; padding: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.campo input[type="text"], .campo input[type="password"], .campo input[type="number"] {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg); color: var(--ink); font: 15px "Figtree", sans-serif;
+}
+.campo input:focus-visible { border-color: var(--accent); outline-offset: 0; }
+.campo-nome { font-family: "Fraunces", serif !important; font-size: 18px !important; font-variation-settings: "SOFT" 100, "opsz" 24; }
+
+.pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilula { position: relative; cursor: pointer; }
+.pilula input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.pilula span { display: inline-block; padding: 6px 13px 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; line-height: 1.2; }
+.pilula:hover span { border-color: var(--muted); }
+.pilula input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pilula-nota span.nota { min-width: 0; border-color: transparent; font-size: 13px; }
+.pilula-nota input:checked + span.nota { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pilulas:has(input:checked) .pilula-nota input:not(:checked) + span { opacity: .5; }
+.pilula-nota input:checked + span.n1 { background: var(--t1-bg); color: var(--t1); }
+.pilula-nota input:checked + span.n2 { background: var(--t2-bg); color: var(--t2); }
+.pilula-nota input:checked + span.n3 { background: var(--t3-bg); color: var(--t3); }
+.pilula-nota input:checked + span.n4 { background: var(--t4-bg); color: var(--t4); }
+.pilula-nota input:checked + span.n5 { background: var(--t5-bg); color: var(--t5); }
+.pilula-nota input:checked + span.n6 { background: var(--t6-bg); color: var(--t6); }
+.pilula-nota input:checked + span.n7 { background: var(--t7-bg); color: var(--t7); }
+.pilula input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.linha-ano { display: flex; gap: 10px; align-items: center; }
+.linha-ano input { max-width: 120px; }
+.linha-ano input:disabled { opacity: .4; }
+.alternar { padding: 7px 14px 8px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 14px; }
+.alternar[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.erro { margin: 16px 0 0; color: var(--t1); font-size: 14px; line-height: 1.4; }
+
+.acoes { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+.botao { padding: 9px 18px 10px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 14px; font-weight: 600; }
+.botao:hover { border-color: var(--muted); }
+.botao.primario { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.botao:disabled, .excluir:disabled { opacity: .6; cursor: default; }
+.excluir { margin-right: auto; padding: 9px 12px 10px; border: 0; border-radius: 999px; background: none; color: var(--t1); font-size: 14px; font-weight: 600; }
+.excluir.confirmar { background: var(--t1-bg); }
+
 @media (max-width: 480px) {
   .wrap { padding-top: 56px; }
   h1 { font-size: 44px; }

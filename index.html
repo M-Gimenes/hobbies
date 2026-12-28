@@ -43,6 +43,57 @@
   </footer>
 </div>
 
+<dialog id="dialogo-entrar" aria-labelledby="titulo-entrar">
+  <form id="form-entrar" novalidate>
+    <h2 id="titulo-entrar">Entrar</h2>
+    <p class="explica">Cole sua chave do GitHub pra editar. <a href="https://github.com/M-Gimenes/hobbies#como-editar" target="_blank" rel="noopener">Como criar a chave</a></p>
+    <label class="campo">
+      <span class="rotulo">Chave</span>
+      <input id="campo-token" type="password" autofocus autocomplete="off" spellcheck="false" placeholder="github_pat_…">
+    </label>
+    <p class="erro" hidden></p>
+    <div class="acoes">
+      <button type="button" id="cancelar-entrar" class="botao">Cancelar</button>
+      <button type="submit" id="confirmar-entrar" class="botao primario">Entrar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dialogo-item" aria-labelledby="titulo-item">
+  <form id="form-item" novalidate>
+    <h2 id="titulo-item">Adicionar</h2>
+    <label class="campo">
+      <span class="rotulo">Nome</span>
+      <input id="campo-nome" class="campo-nome" type="text" maxlength="200" autocomplete="off">
+    </label>
+    <fieldset class="campo">
+      <legend class="rotulo">Seção</legend>
+      <div id="op-secao" class="pilulas"></div>
+    </fieldset>
+    <fieldset class="campo">
+      <legend class="rotulo">Status</legend>
+      <div id="op-status" class="pilulas"></div>
+    </fieldset>
+    <fieldset id="grupo-nota" class="campo">
+      <legend class="rotulo">Nota</legend>
+      <div id="op-nota" class="pilulas"></div>
+    </fieldset>
+    <div id="grupo-ano" class="campo">
+      <label class="rotulo" id="rotulo-ano" for="campo-ano">Ano que terminou</label>
+      <div class="linha-ano">
+        <input id="campo-ano" type="number" min="1900" max="2100" step="1" inputmode="numeric">
+        <button type="button" id="nao-lembro" class="alternar" aria-pressed="false">não lembro</button>
+      </div>
+    </div>
+    <p class="erro" hidden></p>
+    <div class="acoes">
+      <button type="button" id="excluir-item" class="excluir" hidden>Excluir</button>
+      <button type="button" id="cancelar-item" class="botao">Cancelar</button>
+      <button type="submit" id="salvar-item" class="botao primario">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
 <div id="aviso" class="aviso" role="status" hidden></div>
 
 <script type="module" src="js/app.js"></script>

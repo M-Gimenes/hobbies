@@ -1,5 +1,5 @@
 import { teste, igual } from './mini.js';
-import { paraBase64, deBase64, salvarMudanca, validarToken } from '../js/github.js';
+import { paraBase64, deBase64, salvarMudanca, validarToken, ErroChave } from '../js/github.js';
 
 const resp = (status, corpo) => Promise.resolve(new Response(JSON.stringify(corpo), { status }));
 function fakeGitHub(roteiro) { // roteiro: lista de respostas na ordem das chamadas
@@ -50,7 +50,9 @@ teste('salvarMudanca: segundo conflito pede pra recarregar', async () => {
 teste('token inválido dá mensagem clara', async () => {
   const g = fakeGitHub([() => resp(401, { message: 'Bad credentials' })]);
   let msg = '';
-  try { await salvarMudanca('ruim', d => d, 'm', g.fn); } catch (e) { msg = e.message; }
+  let ehErroChave = false;
+  try { await salvarMudanca('ruim', d => d, 'm', g.fn); } catch (e) { msg = e.message; ehErroChave = e instanceof ErroChave; }
+  igual(ehErroChave, true, 'é ErroChave');
   igual(msg, 'Sua chave do GitHub não funcionou. Entre de novo com uma chave válida.');
   igual(await validarToken('ruim', fakeGitHub([() => resp(401, {})]).fn), false);
   igual(await validarToken('bom', fakeGitHub([() => resp(200, { permissions: { push: true } })]).fn), true);
