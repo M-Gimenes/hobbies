@@ -1,4 +1,4 @@
-# Roda testes.html no Edge headless e imprime o resultado.
+# Roda testes/index.html no Edge headless e imprime o resultado.
 # Uso: powershell -File testes/rodar.ps1
 param([int]$Porta = 8123)
 
@@ -11,7 +11,7 @@ $srv = Start-Process $py -ArgumentList "-m", "http.server", "$Porta", "--bind", 
 try {
   Start-Sleep -Milliseconds 1000
   # O Edge é um app GUI: a saída do --dump-dom só é capturada redirecionando pra arquivo.
-  Start-Process $edge -ArgumentList "--headless=new", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", "http://127.0.0.1:$Porta/testes.html?t=$(Get-Random)" `
+  Start-Process $edge -ArgumentList "--headless=new", "--disable-gpu", "--virtual-time-budget=8000", "--dump-dom", "http://127.0.0.1:$Porta/testes/?t=$(Get-Random)" `
     -RedirectStandardOutput $saida -RedirectStandardError "$saida.err" -Wait -WindowStyle Hidden
   $dom = Get-Content $saida -Raw -Encoding UTF8
 } finally {

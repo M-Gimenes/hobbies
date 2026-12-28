@@ -27,4 +27,4 @@ py -3 -m http.server 8123 --bind 127.0.0.1
 
 Depois abra http://127.0.0.1:8123/.
 
-Testes: `powershell -File testes/rodar.ps1`, ou abra http://127.0.0.1:8123/testes.html com o servidor rodando.
+Testes: `powershell -File testes/rodar.ps1`, ou abra http://127.0.0.1:8123/testes/ com o servidor rodando.
