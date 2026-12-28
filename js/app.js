@@ -1,5 +1,5 @@
 // Ponto de entrada: carrega os dados, desenha as abas e a lista, e liga a edição.
-import { SECOES, primeiraSecaoComItens, adicionarItem, atualizarItem, removerItem, mensagemCommit, outrasSecoes, resumoSecao } from './regras.js';
+import { SECOES, primeiraSecaoComItens, adicionarItem, atualizarItem, removerItem, mensagemCommit, outrasSecoes, resumoSecao, secaoVizinha } from './regras.js';
 import { htmlSecao, htmlResumo, htmlTambem } from './render.js';
 import { validarToken, lerDados, salvarMudanca, ErroChave } from './github.js';
 import { abrirFormulario } from './formulario.js';
@@ -41,6 +41,7 @@ function secaoDoEndereco() {
 
 // Desenha a aba atual. A lista entra em cascata só ao abrir a página e ao trocar de aba.
 function mostrar(trocouDeAba = false) {
+  const anterior = SECOES.findIndex(s => s.id === estado.secao);
   estado.secao = secaoDoEndereco() ?? primeiraSecaoComItens(estado.itens);
   const secao = SECOES.find(s => s.id === estado.secao);
   document.body.dataset.secao = secao.id;
@@ -53,7 +54,14 @@ function mostrar(trocouDeAba = false) {
 
   $('#lista').innerHTML = htmlSecao(estado.itens, secao.id, { logado: Boolean(estado.token), busca: estado.busca });
   const primeiraVez = !estado.animouInicio && estado.itens.length > 0;
-  if (trocouDeAba || primeiraVez) $('#lista .lista')?.classList.add('animar');
+  const lista = $('#lista .lista');
+  if (lista && (trocouDeAba || primeiraVez)) lista.classList.add('animar');
+  if (lista && trocouDeAba) {
+    const lado = SECOES.indexOf(secao) > anterior ? 1 : -1;
+    lista.style.setProperty('--dx', `${lado * 28}px`);
+    lista.style.setProperty('--dy', '0px');
+  }
+  if (trocouDeAba) girarEstrela();
   if (estado.itens.length) estado.animouInicio = true;
 
   const tambem = htmlTambem(outrasSecoes(estado.itens, estado.busca, secao.id));
@@ -77,6 +85,34 @@ function posicionarIndicador() {
     void linha.offsetWidth;
     $('.abas').classList.add('pronto');
   }
+}
+
+function girarEstrela() {
+  const estrela = $('.orn');
+  estrela.classList.remove('girar');
+  void estrela.getBoundingClientRect();
+  estrela.classList.add('girar');
+}
+
+// No celular, passar o dedo pro lado troca de aba.
+function ligarDeslizar() {
+  let inicio = null;
+  document.addEventListener('touchstart', (e) => {
+    const toque = e.touches[0];
+    const livre = e.touches.length === 1 && !e.target.closest?.('input, dialog') && !document.querySelector('dialog[open]');
+    inicio = livre ? { x: toque.clientX, y: toque.clientY, t: Date.now() } : null;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (!inicio) return;
+    const toque = e.changedTouches[0];
+    const dx = toque.clientX - inicio.x;
+    const dy = toque.clientY - inicio.y;
+    const rapido = Date.now() - inicio.t < 700;
+    inicio = null;
+    if (!rapido || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const vizinha = secaoVizinha(estado.secao, dx < 0 ? 1 : -1);
+    if (vizinha) location.hash = vizinha;
+  }, { passive: true });
 }
 
 function montarAbas() {
@@ -231,6 +267,7 @@ function ligarEntrar() {
 
 montarAbas();
 ligarBusca();
+ligarDeslizar();
 ligarEntrar();
 aplicarTema(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
 $('#tema').addEventListener('click', () => aplicarTema(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));

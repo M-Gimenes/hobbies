@@ -9,8 +9,6 @@ export function escapar(texto) {
   return String(texto).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-const semEstrela = (n) => NIVEIS[n].replace('★ ', '');
-
 function destacar(nome, busca) {
   const trecho = trechoEncontrado(nome, busca);
   if (!trecho) return escapar(nome);
@@ -40,17 +38,11 @@ export function htmlSecao(itens, secaoId, { logado, busca = '' }) {
 }
 
 export function htmlResumo(resumo, secaoId) {
-  const { total, perfeitos, vendo, porNota } = resumo;
-  const numeros = `<div class="numeros">`
+  const { total, perfeitos, vendo } = resumo;
+  return `<div class="numeros">`
     + `<span><b>${total}</b>${total === 1 ? SINGULAR[secaoId] : PLURAL[secaoId]}</span>`
     + `<span><b>${perfeitos}</b>${perfeitos === 1 ? 'perfeito' : 'perfeitos'}</span>`
     + `<span><b>${vendo}</b>${rotuloStatus(secaoId, 'vendo').toLowerCase()} agora</span></div>`;
-  if (!porNota.length) return numeros;
-  const rotulo = 'Notas: ' + porNota.map(([n, qtd]) => `${qtd} ${semEstrela(n)}`).join(', ');
-  const barra = `<div class="barra" role="img" aria-label="${rotulo}">`
-    + porNota.map(([n, qtd]) => `<span class="b${n}" style="flex-grow:${qtd}" title="${semEstrela(n)}: ${qtd}"></span>`).join('')
-    + '</div>';
-  return numeros + barra;
 }
 
 export function htmlTambem(outras) {

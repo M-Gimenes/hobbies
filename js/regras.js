@@ -147,8 +147,10 @@ export function resumoSecao(itens, secaoId) {
     total: daSecao.length,
     perfeitos: daSecao.filter(i => i.nota === maior).length,
     vendo: daSecao.filter(i => i.status === 'vendo').length,
-    porNota: Array.from({ length: maior }, (_, k) => maior - k)
-      .map(n => [n, daSecao.filter(i => i.nota === n).length])
-      .filter(([, qtd]) => qtd > 0),
   };
+}
+
+// Aba ao lado (passo 1 = próxima, -1 = anterior); null nas pontas.
+export function secaoVizinha(secaoId, passo) {
+  return SECOES[SECOES.findIndex(s => s.id === secaoId) + passo]?.id ?? null;
 }

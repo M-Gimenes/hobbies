@@ -103,5 +103,9 @@ teste('resumoSecao conta total, perfeitos, vendo e notas', () => {
   const it = (id, status, nota) => ({ ...base, id, secao: 'jogos', status, nota });
   const r = R.resumoSecao([it('1', 'terminei', 6), it('2', 'vendo', 5), it('3', 'vendo', null), it('4', 'larguei', 5), it('5', 'quero', null), { ...base, secao: 'animes', nota: 6 }], 'jogos');
   igual([r.total, r.perfeitos, r.vendo], [5, 1, 2]);
-  igual(r.porNota, [[6, 1], [5, 2]]);
+});
+
+teste('secaoVizinha anda pelas abas sem dar a volta', () => {
+  igual([R.secaoVizinha('jogos', 1), R.secaoVizinha('jogos', -1)], ['animes', 'series']);
+  igual([R.secaoVizinha('animes', 1), R.secaoVizinha('filmes', -1)], [null, null]);
 });

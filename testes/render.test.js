@@ -69,15 +69,11 @@ teste('linhas levam o índice da cascata (até 18)', () => {
   igual([lis[0].style.getPropertyValue('--i'), lis[3].style.getPropertyValue('--i'), lis[24].style.getPropertyValue('--i')], ['0', '3', '18']);
 });
 
-teste('resumo: números com singular/plural e barra só de leitura', () => {
-  const d = doc(htmlResumo({ total: 1, perfeitos: 1, vendo: 0, porNota: [[6, 1]] }, 'jogos'));
+teste('resumo: números com singular/plural', () => {
+  const d = doc(htmlResumo({ total: 1, perfeitos: 1, vendo: 0 }, 'jogos'));
   igual([...d.querySelectorAll('.numeros span')].map(s => s.textContent), ['1jogo', '1perfeito', '0jogando agora']);
-  const d2 = doc(htmlResumo({ total: 33, perfeitos: 2, vendo: 3, porNota: [[6, 2], [5, 5], [1, 1]] }, 'animes'));
+  const d2 = doc(htmlResumo({ total: 33, perfeitos: 2, vendo: 3 }, 'animes'));
   igual([...d2.querySelectorAll('.numeros span')].map(s => s.textContent), ['33animes', '2perfeitos', '3vendo agora']);
-  const segs = [...d2.querySelectorAll('.barra span')];
-  igual(segs.map(s => [s.className, s.style.flexGrow]), [['b6', '2'], ['b5', '5'], ['b1', '1']]);
-  igual(d2.querySelectorAll('.barra button, .barra a').length, 0);
-  igual(d2.querySelector('.barra').getAttribute('aria-label'), 'Notas: 2 perfeito, 5 ótimo, 1 péssimo');
 });
 
 teste('também tem em: um botão por seção, com "e" no fim', () => {
