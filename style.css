@@ -242,6 +242,22 @@ dialog h2 {
 .excluir { margin-right: auto; padding: 9px 12px 10px; border: 0; border-radius: 999px; background: none; color: var(--t1); font-size: 14px; font-weight: 600; }
 .excluir.confirmar { background: var(--t1-bg); }
 
+/* PC: mais largo e maior, pra não sobrar tanto espaço */
+@media (min-width: 1000px) {
+  .wrap { max-width: 880px; padding-top: 88px; }
+  h1 { font-size: 68px; }
+  .orn { width: 240px; height: 22px; }
+  .abas { gap: 10px 36px; }
+  .abas button { font-size: 22px; }
+  .numeros { gap: 8px 48px; }
+  .numeros b { font-size: 42px; }
+  .busca { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .titulo { font-size: 21px; }
+  .item { padding: 17px 0; }
+  .meta { grid-template-columns: 118px 118px; gap: 10px; }
+  .status, .nota { font-size: 12px; padding-block: 5px 6px; }
+}
+
 @media (max-width: 480px) {
   .wrap { padding-top: 56px; }
   h1 { font-size: 44px; }
