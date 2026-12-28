@@ -1,0 +1,850 @@
+{
+  "itens": [
+    {
+      "id": "fwkwm976",
+      "nome": "Mob Psycho",
+      "secao": "animes",
+      "status": "quero",
+      "nota": null,
+      "ano": null,
+      "criadoEm": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "2tnoy5sp",
+      "nome": "Bungo Stray Dogs",
+      "secao": "animes",
+      "status": "quero",
+      "nota": null,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:59Z"
+    },
+    {
+      "id": "9wvhf76l",
+      "nome": "Kusuriya no Hitorigoto",
+      "secao": "animes",
+      "status": "quero",
+      "nota": null,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:58Z"
+    },
+    {
+      "id": "s8waveom",
+      "nome": "Ghost End of Night",
+      "secao": "animes",
+      "status": "quero",
+      "nota": null,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:57Z"
+    },
+    {
+      "id": "cpmvbgzt",
+      "nome": "Attack on Titan",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 7,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:56Z"
+    },
+    {
+      "id": "cs3t9m1m",
+      "nome": "Your lie in April",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 7,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:55Z"
+    },
+    {
+      "id": "tlnwtraa",
+      "nome": "Jujutsu Kaisen",
+      "secao": "animes",
+      "status": "vendo",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:54Z"
+    },
+    {
+      "id": "0r9jluyq",
+      "nome": "Death Note",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:53Z"
+    },
+    {
+      "id": "gfef9l85",
+      "nome": "Erased",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:52Z"
+    },
+    {
+      "id": "9tmgtupz",
+      "nome": "Vinland Saga",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:51Z"
+    },
+    {
+      "id": "r5n8r0oe",
+      "nome": "Chainsaw Man",
+      "secao": "animes",
+      "status": "vendo",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:50Z"
+    },
+    {
+      "id": "g7nk3u1e",
+      "nome": "Naruto Shippuden",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:49Z"
+    },
+    {
+      "id": "snuj5rch",
+      "nome": "Demon Slayer",
+      "secao": "animes",
+      "status": "vendo",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:48Z"
+    },
+    {
+      "id": "tf661vcp",
+      "nome": "Tokyo Ghoul",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:47Z"
+    },
+    {
+      "id": "1knh9rlm",
+      "nome": "Zankyou no Terror",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:46Z"
+    },
+    {
+      "id": "wwnwulws",
+      "nome": "Owari No Seraph",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:45Z"
+    },
+    {
+      "id": "u4ie9tbm",
+      "nome": "Naruto",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:44Z"
+    },
+    {
+      "id": "g7fwl0zu",
+      "nome": "Bakugan",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:43Z"
+    },
+    {
+      "id": "16lbdwr9",
+      "nome": "Charlotte",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:42Z"
+    },
+    {
+      "id": "aj9geiyp",
+      "nome": "Dragon Ball Z",
+      "secao": "animes",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:41Z"
+    },
+    {
+      "id": "qrldh4k5",
+      "nome": "Platinum End",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:40Z"
+    },
+    {
+      "id": "1pgmp0io",
+      "nome": "Akame Ga Kill",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:39Z"
+    },
+    {
+      "id": "0vgxr47b",
+      "nome": "Dragon Ball GT",
+      "secao": "animes",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:38Z"
+    },
+    {
+      "id": "5xod1baw",
+      "nome": "Lord of Mysteries",
+      "secao": "animes",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:37Z"
+    },
+    {
+      "id": "pt1b7enm",
+      "nome": "Death Parade",
+      "secao": "animes",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:36Z"
+    },
+    {
+      "id": "6zfggtin",
+      "nome": "Clannad",
+      "secao": "animes",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:35Z"
+    },
+    {
+      "id": "drdjptcw",
+      "nome": "Noragami",
+      "secao": "animes",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:34Z"
+    },
+    {
+      "id": "rax6jo8q",
+      "nome": "One Punch Man",
+      "secao": "animes",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:33Z"
+    },
+    {
+      "id": "98ve0hd9",
+      "nome": "Another",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:32Z"
+    },
+    {
+      "id": "wjwi124f",
+      "nome": "Boruto",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:31Z"
+    },
+    {
+      "id": "s0h569xp",
+      "nome": "Tensei Shitara Slime Datta Ken",
+      "secao": "animes",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:30Z"
+    },
+    {
+      "id": "v1hxv3dm",
+      "nome": "Tokyo Ghoul RE",
+      "secao": "animes",
+      "status": "terminei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:29Z"
+    },
+    {
+      "id": "xs7jvr88",
+      "nome": "Parasyte",
+      "secao": "animes",
+      "status": "larguei",
+      "nota": 1,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:28Z"
+    },
+    {
+      "id": "961ia8ze",
+      "nome": "Hollow Knight: Silksong",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 7,
+      "ano": null,
+      "criadoEm": "2026-12-27T22:00:00Z"
+    },
+    {
+      "id": "uneubbd1",
+      "nome": "Minecraft",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 7,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:59Z"
+    },
+    {
+      "id": "qy7flvzr",
+      "nome": "Elden Ring",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:58Z"
+    },
+    {
+      "id": "fksygsol",
+      "nome": "Lies of P",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:57Z"
+    },
+    {
+      "id": "rhx9brab",
+      "nome": "Perfect World",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:56Z"
+    },
+    {
+      "id": "ludhdvbr",
+      "nome": "The Talos Principle 2",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:55Z"
+    },
+    {
+      "id": "0ow3jh1o",
+      "nome": "The Witness",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:54Z"
+    },
+    {
+      "id": "au5d81xz",
+      "nome": "Hollow Knight",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:53Z"
+    },
+    {
+      "id": "6b9yl27l",
+      "nome": "Opus Magnum",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:52Z"
+    },
+    {
+      "id": "20mli12z",
+      "nome": "League Of Legends",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:51Z"
+    },
+    {
+      "id": "6r2khrt9",
+      "nome": "Teamfight Tactics",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:50Z"
+    },
+    {
+      "id": "0ajd21wx",
+      "nome": "Hades",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:49Z"
+    },
+    {
+      "id": "lue1rixf",
+      "nome": "God of War (PC)",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:48Z"
+    },
+    {
+      "id": "d5lcdi5z",
+      "nome": "Dynasty Warriors Origin",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:47Z"
+    },
+    {
+      "id": "ffd3erz0",
+      "nome": "The Talos Principle",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:46Z"
+    },
+    {
+      "id": "f7q3bvqx",
+      "nome": "God of War 2",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:45Z"
+    },
+    {
+      "id": "pjt82l99",
+      "nome": "God of War Ragnarok",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:44Z"
+    },
+    {
+      "id": "6koksao0",
+      "nome": "GRIS",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:43Z"
+    },
+    {
+      "id": "ucwe6kj6",
+      "nome": "PUBG",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:42Z"
+    },
+    {
+      "id": "qjdrpit0",
+      "nome": "Dark Souls",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:41Z"
+    },
+    {
+      "id": "g3auloqr",
+      "nome": "Oxygen Not Included",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:40Z"
+    },
+    {
+      "id": "50252t2k",
+      "nome": "Hades 2",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:39Z"
+    },
+    {
+      "id": "17o3apun",
+      "nome": "God of War (PS2)",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 5,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:38Z"
+    },
+    {
+      "id": "9x5p67rw",
+      "nome": "Smite",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:37Z"
+    },
+    {
+      "id": "eagsugmg",
+      "nome": "Counter-Strike Go/2",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:36Z"
+    },
+    {
+      "id": "qknd7gvr",
+      "nome": "The Bazzar",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:35Z"
+    },
+    {
+      "id": "nerb37kk",
+      "nome": "Far Cry 4",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:34Z"
+    },
+    {
+      "id": "tdqpxi6a",
+      "nome": "Watch-Dogs",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:33Z"
+    },
+    {
+      "id": "tvphpzgs",
+      "nome": "Subnautica 2",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:32Z"
+    },
+    {
+      "id": "y71jh1lp",
+      "nome": "Rise of The Tomb Raider",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:31Z"
+    },
+    {
+      "id": "t89pw80r",
+      "nome": "It Takes Two",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:30Z"
+    },
+    {
+      "id": "ahefipw3",
+      "nome": "Constance",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:29Z"
+    },
+    {
+      "id": "zygguic4",
+      "nome": "Need For Speed Underground 2",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:28Z"
+    },
+    {
+      "id": "ax0zeaki",
+      "nome": "BloonsTD:6",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:27Z"
+    },
+    {
+      "id": "cdgm7m3m",
+      "nome": "GTA: 5",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:26Z"
+    },
+    {
+      "id": "9gzb712b",
+      "nome": "BALL x PIT",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:25Z"
+    },
+    {
+      "id": "gys004ho",
+      "nome": "Spore",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:24Z"
+    },
+    {
+      "id": "4usb8jzl",
+      "nome": "Satisfactory",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:23Z"
+    },
+    {
+      "id": "69ltvk1a",
+      "nome": "Paladins",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:22Z"
+    },
+    {
+      "id": "ethue614",
+      "nome": "Valorant",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:21Z"
+    },
+    {
+      "id": "fb9js19a",
+      "nome": "Legends of Runeterra",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:20Z"
+    },
+    {
+      "id": "l1shskkn",
+      "nome": "Dead Cells",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:19Z"
+    },
+    {
+      "id": "2rwdc3p9",
+      "nome": "Ancestors",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 4,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:18Z"
+    },
+    {
+      "id": "huh5vvvj",
+      "nome": "Overwatch",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:17Z"
+    },
+    {
+      "id": "bllc12ou",
+      "nome": "GTA: San Andreas",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:16Z"
+    },
+    {
+      "id": "8szmcmmj",
+      "nome": "CONTRA",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:15Z"
+    },
+    {
+      "id": "5s0k92ow",
+      "nome": "Celeste",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:14Z"
+    },
+    {
+      "id": "3f9kfcin",
+      "nome": "Balatro",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:13Z"
+    },
+    {
+      "id": "zobee0ne",
+      "nome": "Super Auto Pets",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:12Z"
+    },
+    {
+      "id": "vmrmexsr",
+      "nome": "Marvel Rivals",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:11Z"
+    },
+    {
+      "id": "cpuc33ko",
+      "nome": "Vampire Survivors",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:10Z"
+    },
+    {
+      "id": "6o7qshop",
+      "nome": "The Spell Brigade",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:09Z"
+    },
+    {
+      "id": "zwtq9yao",
+      "nome": "SUPERVIVE",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:08Z"
+    },
+    {
+      "id": "h9fgceui",
+      "nome": "Super Mario World",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:07Z"
+    },
+    {
+      "id": "mtjekhzf",
+      "nome": "Scarlet Tower",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 3,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:06Z"
+    },
+    {
+      "id": "p1plm431",
+      "nome": "Rocket League",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 2,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:05Z"
+    },
+    {
+      "id": "nsins8fm",
+      "nome": "GTA: 2",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 2,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:04Z"
+    },
+    {
+      "id": "6xiz9d27",
+      "nome": "GrandChase",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 2,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:03Z"
+    },
+    {
+      "id": "6ztiklqg",
+      "nome": "The Sims",
+      "secao": "jogos",
+      "status": "larguei",
+      "nota": 2,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:02Z"
+    },
+    {
+      "id": "co50jxbz",
+      "nome": "Hero Siege",
+      "secao": "jogos",
+      "status": "semfim",
+      "nota": 2,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:01Z"
+    },
+    {
+      "id": "7koopo89",
+      "nome": "Chants of Sennar",
+      "secao": "jogos",
+      "status": "terminei",
+      "nota": 6,
+      "ano": null,
+      "criadoEm": "2026-12-27T21:59:00Z"
+    }
+  ]
+}

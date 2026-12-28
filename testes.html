@@ -11,6 +11,7 @@
   const resultado = document.getElementById('resultado');
   try {
     await import('./testes/regras.test.js');
+    await import('./testes/dados.test.js');
     const { rodar } = await import('./testes/mini.js');
     await rodar();
   } catch (e) {
