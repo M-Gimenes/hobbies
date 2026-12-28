@@ -7,24 +7,22 @@ export const SECOES = [
   { id: 'animes', nome: 'Animes', tipo: 'anime' },
 ];
 
-export const NIVEIS = ['', 'muito ruim', 'ruim', 'fraco', 'ok', 'bom', 'ótimo', '★ perfeito'];
+export const NIVEIS = ['', 'péssimo', 'ruim', 'ok', 'bom', 'ótimo', '★ perfeito'];
 
 const STATUS_GERAL = [
-  { id: 'vendo', rotulo: 'Vendo agora' },
+  { id: 'vendo', rotulo: 'Vendo' },
   { id: 'terminei', rotulo: 'Terminei' },
   { id: 'quero', rotulo: 'Quero ver' },
   { id: 'larguei', rotulo: 'Larguei' },
 ];
 
 const STATUS_JOGOS = [
-  { id: 'vendo', rotulo: 'Jogando agora' },
+  { id: 'vendo', rotulo: 'Jogando' },
   { id: 'terminei', rotulo: 'Terminei' },
   { id: 'semfim', rotulo: 'Sem fim' },
   { id: 'quero', rotulo: 'Quero jogar' },
   { id: 'larguei', rotulo: 'Larguei' },
 ];
-
-const ORDEM_POR_NOTA = new Set(['terminei', 'semfim', 'larguei']);
 
 export function statusDaSecao(secaoId) {
   return secaoId === 'jogos' ? STATUS_JOGOS : STATUS_GERAL;
@@ -36,10 +34,6 @@ export function regraNota(status) {
   return 'nenhuma';
 }
 
-export function temAno(status) {
-  return status === 'terminei' || status === 'larguei';
-}
-
 export function validarItem(item) {
   const erros = [];
   if (typeof item.id !== 'string' || !item.id) erros.push('Item sem id.');
@@ -48,38 +42,29 @@ export function validarItem(item) {
   if (!statusDaSecao(item.secao).some(s => s.id === item.status)) erros.push('Escolha um status válido pra essa seção.');
 
   const regra = regraNota(item.status);
-  const notaValida = Number.isInteger(item.nota) && item.nota >= 1 && item.nota <= 7;
+  const notaValida = Number.isInteger(item.nota) && item.nota >= 1 && item.nota < NIVEIS.length;
   if (regra === 'obrigatoria' && !notaValida) erros.push('Escolha uma nota.');
   if (regra === 'opcional' && item.nota !== null && !notaValida) erros.push('Nota inválida.');
   if (regra === 'nenhuma' && item.nota !== null) erros.push('Esse status não leva nota.');
-
-  if (temAno(item.status)) {
-    const anoValido = item.ano === null || (Number.isInteger(item.ano) && item.ano >= 1900 && item.ano <= 2100);
-    if (!anoValido) erros.push('Ano inválido.');
-  } else if (item.ano !== null) {
-    erros.push('Esse status não leva ano.');
-  }
 
   if (typeof item.criadoEm !== 'string' || !item.criadoEm) erros.push('Item sem data de criação.');
   return erros;
 }
 
-// null vai pro fim; maiores primeiro.
-const desc = (a, b) => (a === null) - (b === null) || (b ?? 0) - (a ?? 0);
-
-export function ordenarGrupo(itens, status) {
-  const copia = [...itens];
-  if (ORDEM_POR_NOTA.has(status)) {
-    return copia.sort((a, b) => desc(a.nota, b.nota) || desc(a.ano, b.ano) || a.nome.localeCompare(b.nome, 'pt-BR'));
-  }
-  return copia.sort((a, b) => b.criadoEm.localeCompare(a.criadoEm) || a.nome.localeCompare(b.nome, 'pt-BR'));
+export function rotuloStatus(secaoId, status) {
+  return statusDaSecao(secaoId).find(s => s.id === status)?.rotulo ?? '';
 }
 
-export function agruparSecao(itens, secaoId) {
-  const daSecao = itens.filter(i => i.secao === secaoId);
-  return statusDaSecao(secaoId)
-    .map(({ id, rotulo }) => ({ status: id, rotulo, itens: ordenarGrupo(daSecao.filter(i => i.status === id), id) }))
-    .filter(g => g.itens.length > 0);
+// Lista da seção: com nota primeiro (maior nota, depois A–Z); sem nota no fim (mais recente primeiro).
+export function ordenarSecao(itens, secaoId) {
+  const porNome = (a, b) => a.nome.localeCompare(b.nome, 'pt-BR');
+  return itens
+    .filter(i => i.secao === secaoId)
+    .sort((a, b) => {
+      if ((a.nota === null) !== (b.nota === null)) return a.nota === null ? 1 : -1;
+      if (a.nota !== null) return b.nota - a.nota || porNome(a, b);
+      return b.criadoEm.localeCompare(a.criadoEm) || porNome(a, b);
+    });
 }
 
 export function primeiraSecaoComItens(itens) {

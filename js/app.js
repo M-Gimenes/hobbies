@@ -1,6 +1,6 @@
 // Ponto de entrada: carrega os dados, desenha as abas e a lista, e liga a edição.
 import { SECOES, primeiraSecaoComItens, adicionarItem, atualizarItem, removerItem, mensagemCommit } from './regras.js';
-import { htmlSecao, htmlEscala } from './render.js';
+import { htmlSecao } from './render.js';
 import { validarToken, lerDados, salvarMudanca, ErroChave } from './github.js';
 import { abrirFormulario } from './formulario.js';
 
@@ -165,7 +165,6 @@ function ligarEntrar() {
 
 montarAbas();
 ligarEntrar();
-$('#escala').innerHTML = htmlEscala();
 aplicarTema(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light', false);
 $('#tema').addEventListener('click', () => aplicarTema(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true));
 $('#adicionar').addEventListener('click', () => abrirEditor(null));

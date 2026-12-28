@@ -34,8 +34,6 @@
   <main id="lista" aria-live="polite"></main>
 
   <footer>
-    <h3>Como eu dou nota</h3>
-    <div id="escala" class="escala"></div>
     <div class="rodape-botoes">
       <button id="tema" class="tema" type="button"></button>
       <button id="entrar" class="link-entrar" type="button">Entrar</button>
@@ -78,13 +76,6 @@
       <legend class="rotulo">Nota</legend>
       <div id="op-nota" class="pilulas"></div>
     </fieldset>
-    <div id="grupo-ano" class="campo">
-      <label class="rotulo" id="rotulo-ano" for="campo-ano">Ano que terminou</label>
-      <div class="linha-ano">
-        <input id="campo-ano" type="number" min="1900" max="2100" step="1" inputmode="numeric">
-        <button type="button" id="nao-lembro" class="alternar" aria-pressed="false">não lembro</button>
-      </div>
-    </div>
     <p class="erro" hidden></p>
     <div class="acoes">
       <button type="button" id="excluir-item" class="excluir" hidden>Excluir</button>

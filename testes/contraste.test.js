@@ -32,7 +32,7 @@ function contraste(a, b) {
 // [texto, fundo]
 const PARES = [
   ['ink', 'bg'], ['muted', 'bg'], ['accent', 'bg'], ['on-accent', 'accent'], ['t1', 'bg'],
-  ...[1, 2, 3, 4, 5, 6, 7].map(n => [`t${n}`, `t${n}-bg`]),
+  ...[1, 2, 3, 4, 5, 6].map(n => [`t${n}`, `t${n}-bg`]),
 ];
 
 const reprovados = (tema) => PARES
