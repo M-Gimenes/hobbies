@@ -1,25 +1,20 @@
-import { teste, igual } from './mini.js';
+import { teste, igual, verdade } from './mini.js';
 import { validarItem } from '../js/regras.js';
 
-const dados = await (await fetch('../dados.json?t=' + Date.now())).json();
-const conta = (f) => dados.itens.filter(f).length;
+// Confere o arquivo real e uma cópia com uma edição a mais: o teste precisa
+// continuar verde depois que a lista mudar pelo site.
+const real = await (await fetch('../dados.json?t=' + Date.now())).json();
+const editado = {
+  itens: [...real.itens, { id: 'zz999999', nome: 'Teste', secao: 'filmes', status: 'terminei', nota: 4, ano: 2026, criadoEm: '2026-12-28T10:00:00Z' }],
+};
 
-teste('dados.json: 94 itens, todos válidos', () => {
-  igual(dados.itens.length, 94);
-  igual(dados.itens.flatMap(i => validarItem(i).map(e => `${i.nome}: ${e}`)), []);
-});
+for (const [rotulo, dados] of [['dados.json', real], ['dados.json depois de uma edição', editado]]) {
+  teste(`${rotulo}: lista com todos os itens válidos`, () => {
+    verdade(Array.isArray(dados.itens) && dados.itens.length > 0, 'lista vazia ou ausente');
+    igual(dados.itens.flatMap(i => validarItem(i).map(e => `${i.nome}: ${e}`)), []);
+  });
 
-teste('dados.json: contagens por seção e status', () => {
-  igual([conta(i => i.secao === 'animes'), conta(i => i.secao === 'jogos'), conta(i => i.secao === 'filmes' || i.secao === 'series')], [33, 61, 0]);
-  igual(['quero', 'vendo', 'terminei', 'larguei'].map(s => conta(i => i.secao === 'animes' && i.status === s)), [4, 3, 17, 9]);
-  igual(['terminei', 'semfim', 'larguei'].map(s => conta(i => i.secao === 'jogos' && i.status === s)), [27, 17, 17]);
-});
-
-teste('dados.json: conversões pontuais', () => {
-  const n = (nome) => dados.itens.find(i => i.nome === nome);
-  igual(dados.itens.filter(i => i.nota === 7).map(i => i.nome).sort(), ['Attack on Titan', 'Hollow Knight: Silksong', 'Minecraft', 'Your lie in April']);
-  igual([n('Jujutsu Kaisen').status, n('Jujutsu Kaisen').nota], ['vendo', 6]);
-  igual([n('Charlotte').nota, n('Zankyou no Terror').nota, n('Parasyte').nota, n('Celeste').nota], [4, 5, 1, 3]);
-  igual([n('Chants of Sennar').status, n('Boruto').nota, n('Mob Psycho').nota], ['terminei', 3, null]);
-  igual(dados.itens.every(i => i.ano === null), true);
-});
+  teste(`${rotulo}: ids únicos`, () => {
+    igual(new Set(dados.itens.map(i => i.id)).size, dados.itens.length);
+  });
+}

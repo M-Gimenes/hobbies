@@ -27,7 +27,10 @@ function pilulas(nome, opcoes) {
   ).join('');
 }
 
+let ocupado = false; // um salvamento por vez
+
 export function abrirFormulario({ item, secaoAtual, aoSalvar, aoExcluir }) {
+  if (ocupado) return;
   const dialogo = $('#dialogo-item');
   const form = $('#form-item');
   const erro = form.querySelector('.erro');
@@ -81,20 +84,25 @@ export function abrirFormulario({ item, secaoAtual, aoSalvar, aoExcluir }) {
     excluir.textContent = 'Excluir';
   }
 
+  // Enquanto grava, o diálogo não fecha e nenhum outro abre; se falhar, volta aberto com o que foi digitado.
   async function executar(botao, textoEsperando, acao) {
     const textoOriginal = botao.textContent;
+    const botoes = [salvar, excluir, $('#cancelar-item')];
+    ocupado = true;
     erro.hidden = true;
-    salvar.disabled = true;
-    excluir.disabled = true;
+    botoes.forEach(b => { b.disabled = true; });
     botao.textContent = textoEsperando;
     try {
       await acao();
-      dialogo.close();
+      ocupado = false;
+      if (dialogo.open) dialogo.close();
     } catch (e) {
+      ocupado = false;
       mostrarErro(e && e.message ? e.message : String(e));
+      if (!dialogo.open) dialogo.showModal();
     } finally {
-      salvar.disabled = false;
-      excluir.disabled = false;
+      ocupado = false;
+      botoes.forEach(b => { b.disabled = false; });
       botao.textContent = textoOriginal;
       if (botao === excluir) voltarExcluir();
     }
@@ -120,7 +128,8 @@ export function abrirFormulario({ item, secaoAtual, aoSalvar, aoExcluir }) {
   $('#op-secao').onchange = desenharStatus;
   $('#op-status').onchange = desenharNotaEAno;
   naoLembro.onclick = () => definirNaoLembro(!naoLembroAtivo());
-  $('#cancelar-item').onclick = () => dialogo.close();
+  $('#cancelar-item').onclick = () => { if (!ocupado) dialogo.close(); };
+  dialogo.oncancel = (e) => { if (ocupado) e.preventDefault(); };
   dialogo.onclose = voltarExcluir;
 
   excluir.onclick = () => {

@@ -1,11 +1,11 @@
 /* Hobbies — visual do molde 1 */
 
 :root, :root[data-theme="light"] {
-  --bg: #fafaf8; --ink: #1b1d2a; --muted: #777a8a; --line: #e7e7ec; --soft: #eef0fb;
+  --bg: #fafaf8; --ink: #1b1d2a; --muted: #6e7182; --line: #e7e7ec; --soft: #eef0fb;
   --accent: #2343dd; --on-accent: #ffffff;
   --t1-bg: #fbe1e4; --t1: #a3304a;
   --t2-bg: #fce6d6; --t2: #a4511f;
-  --t3-bg: #f7edcc; --t3: #87681a;
+  --t3-bg: #f7edcc; --t3: #84661a;
   --t4-bg: #ececef; --t4: #62657a;
   --t5-bg: #ddf0df; --t5: #2f6b3b;
   --t6-bg: #d7eeee; --t6: #22686b;
