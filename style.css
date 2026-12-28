@@ -39,11 +39,11 @@ body {
 
 /* Cada aba tem sua cor */
 body[data-secao="filmes"] { --accent: #b45309; }
-body[data-secao="series"] { --accent: #7c3aed; }
+body[data-secao="series"] { --accent: #0e7490; }
 body[data-secao="jogos"] { --accent: #2343dd; }
 body[data-secao="animes"] { --accent: #be185d; }
 :root[data-theme="dark"] body[data-secao="filmes"] { --accent: #f6b26b; }
-:root[data-theme="dark"] body[data-secao="series"] { --accent: #b9a0ff; }
+:root[data-theme="dark"] body[data-secao="series"] { --accent: #67e8f9; }
 :root[data-theme="dark"] body[data-secao="jogos"] { --accent: #8c9cff; }
 :root[data-theme="dark"] body[data-secao="animes"] { --accent: #f58fbb; }
 button { font: inherit; color: inherit; cursor: pointer; }
