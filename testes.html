@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Testes — Hobbies</title>
+<style>body { font: 14px/1.5 ui-monospace, Consolas, monospace; padding: 16px; }</style>
+</head>
+<body>
+<pre id="resultado">rodando…</pre>
+<script type="module">
+  const resultado = document.getElementById('resultado');
+  try {
+    await import('./testes/regras.test.js');
+    const { rodar } = await import('./testes/mini.js');
+    await rodar();
+  } catch (e) {
+    resultado.textContent = `ERRO AO CARREGAR: ${e && e.message ? e.message : e}`;
+  }
+</script>
+</body>
+</html>
