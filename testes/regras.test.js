@@ -69,3 +69,39 @@ teste('mudanças não mutam e mensagens de commit', () => {
 });
 
 teste('novoId tem 8 caracteres a-z0-9', () => verdade(/^[a-z0-9]{8}$/.test(R.novoId())));
+
+teste('normalizar tira acento e maiúscula', () => {
+  igual(R.normalizar('Pokémon Ação ŌKAMI'), 'pokemon acao okami');
+});
+
+teste('filtrarPorNome ignora acento, maiúscula e espaços nas pontas', () => {
+  const itens = ['Pokémon Yellow', 'Shōgun', 'Hades', 'hades 2'].map((nome, k) => ({ ...base, id: String(k), nome }));
+  igual(R.filtrarPorNome(itens, '  POKE ').map(i => i.nome), ['Pokémon Yellow']);
+  igual(R.filtrarPorNome(itens, 'shogun').map(i => i.nome), ['Shōgun']);
+  igual(R.filtrarPorNome(itens, 'hades').length, 2);
+  igual(R.filtrarPorNome(itens, '').length, 4);
+});
+
+teste('trechoEncontrado aponta o trecho certo mesmo com acento', () => {
+  igual(R.trechoEncontrado('Pokémon', 'kemo'), [2, 6]);
+  igual(R.trechoEncontrado('Shōgun Total', 'OGUN'), [2, 6]);
+  igual(R.trechoEncontrado('Hades', 'xyz'), null);
+  igual(R.trechoEncontrado('Hades', ''), null);
+});
+
+teste('outrasSecoes conta onde mais a busca acha', () => {
+  const itens = [
+    { ...base, id: '1', secao: 'jogos', nome: 'Naruto Storm' },
+    { ...base, id: '2', secao: 'animes', nome: 'Naruto' },
+    { ...base, id: '3', secao: 'animes', nome: 'Naruto Shippuden' },
+  ];
+  igual(R.outrasSecoes(itens, 'naruto', 'jogos'), [{ id: 'animes', nome: 'Animes', total: 2 }]);
+  igual(R.outrasSecoes(itens, '', 'jogos'), []);
+});
+
+teste('resumoSecao conta total, perfeitos, vendo e notas', () => {
+  const it = (id, status, nota) => ({ ...base, id, secao: 'jogos', status, nota });
+  const r = R.resumoSecao([it('1', 'terminei', 6), it('2', 'vendo', 5), it('3', 'vendo', null), it('4', 'larguei', 5), it('5', 'quero', null), { ...base, secao: 'animes', nota: 6 }], 'jogos');
+  igual([r.total, r.perfeitos, r.vendo], [5, 1, 2]);
+  igual(r.porNota, [[6, 1], [5, 2]]);
+});

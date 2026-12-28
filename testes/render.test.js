@@ -1,5 +1,5 @@
 import { teste, igual, verdade } from './mini.js';
-import { htmlSecao, escapar } from '../js/render.js';
+import { htmlSecao, htmlResumo, escapar } from '../js/render.js';
 
 const doc = (html) => new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
 const it = (o) => ({ id: 'x', nome: 'Hades', secao: 'jogos', status: 'terminei', nota: 5, criadoEm: '2026-12-27T22:00:00Z', ...o });
@@ -46,4 +46,36 @@ teste('nome com HTML aparece literal', () => {
 teste('seção vazia', () => {
   igual(doc(htmlSecao([], 'filmes', { logado: false })).querySelector('.vazio').textContent, 'Nada por aqui ainda.');
   verdade(!doc(htmlSecao([], 'filmes', { logado: false })).querySelector('ul'));
+});
+
+teste('busca filtra e destaca o trecho, sem deixar HTML passar', () => {
+  const itens = [it({ id: '1', nome: 'Pokémon <b>X</b>' }), it({ id: '2', nome: 'Hades' })];
+  const d = doc(htmlSecao(itens, 'jogos', { logado: false, busca: 'POKE' }));
+  igual(d.querySelectorAll('li.item').length, 1);
+  igual(d.querySelector('a.titulo mark').textContent, 'Poké');
+  igual(d.querySelector('a.titulo').textContent, 'Pokémon <b>X</b>');
+  igual(d.querySelectorAll('a.titulo b').length, 0);
+});
+
+teste('busca sem resultado avisa com o texto escapado', () => {
+  const d = doc(htmlSecao([it({})], 'jogos', { logado: false, busca: '<i>zz' }));
+  igual(d.querySelector('.vazio').textContent, 'Nada com “<i>zz” em Jogos.');
+  igual(d.querySelectorAll('.vazio i').length, 0);
+});
+
+teste('linhas levam o índice da cascata (até 18)', () => {
+  const itens = Array.from({ length: 25 }, (_, k) => it({ id: String(k), nome: 'N' + String(k).padStart(2, '0') }));
+  const lis = [...doc(htmlSecao(itens, 'jogos', { logado: false })).querySelectorAll('li.item')];
+  igual([lis[0].style.getPropertyValue('--i'), lis[3].style.getPropertyValue('--i'), lis[24].style.getPropertyValue('--i')], ['0', '3', '18']);
+});
+
+teste('resumo: números com singular/plural e barra só de leitura', () => {
+  const d = doc(htmlResumo({ total: 1, perfeitos: 1, vendo: 0, porNota: [[6, 1]] }, 'jogos'));
+  igual([...d.querySelectorAll('.numeros span')].map(s => s.textContent), ['1jogo', '1perfeito', '0jogando agora']);
+  const d2 = doc(htmlResumo({ total: 33, perfeitos: 2, vendo: 3, porNota: [[6, 2], [5, 5], [1, 1]] }, 'animes'));
+  igual([...d2.querySelectorAll('.numeros span')].map(s => s.textContent), ['33animes', '2perfeitos', '3vendo agora']);
+  const segs = [...d2.querySelectorAll('.barra span')];
+  igual(segs.map(s => [s.className, s.style.flexGrow]), [['b6', '2'], ['b5', '5'], ['b1', '1']]);
+  igual(d2.querySelectorAll('.barra button, .barra a').length, 0);
+  igual(d2.querySelector('.barra').getAttribute('aria-label'), 'Notas: 2 perfeito, 5 ótimo, 1 péssimo');
 });

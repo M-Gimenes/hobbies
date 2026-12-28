@@ -100,3 +100,55 @@ export function mensagemCommit(acao, item) {
   if (acao === 'atualizar') return `Atualiza ${item.nome}`;
   return `Remove ${item.nome}`;
 }
+
+// ---------- Busca ----------
+
+export function normalizar(texto) {
+  return String(texto).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+}
+
+export function filtrarPorNome(itens, busca) {
+  const alvo = normalizar(String(busca ?? '').trim());
+  return alvo ? itens.filter(i => normalizar(i.nome).includes(alvo)) : itens;
+}
+
+// Posição [início, fim) do trecho buscado no nome original, mesmo com acentos.
+export function trechoEncontrado(nome, busca) {
+  const alvo = normalizar(String(busca ?? '').trim());
+  if (!alvo) return null;
+  let plano = '';
+  const origem = [];
+  let pos = 0;
+  for (const ch of nome) {
+    const n = normalizar(ch);
+    for (let k = 0; k < n.length; k++) origem.push(pos);
+    plano += n;
+    pos += ch.length;
+  }
+  origem.push(pos);
+  const k = plano.indexOf(alvo);
+  return k < 0 ? null : [origem[k], origem[k + alvo.length]];
+}
+
+export function outrasSecoes(itens, busca, secaoAtual) {
+  if (!String(busca ?? '').trim()) return [];
+  return SECOES
+    .filter(s => s.id !== secaoAtual)
+    .map(s => ({ id: s.id, nome: s.nome, total: filtrarPorNome(itens.filter(i => i.secao === s.id), busca).length }))
+    .filter(s => s.total > 0);
+}
+
+// ---------- Resumo da aba ----------
+
+export function resumoSecao(itens, secaoId) {
+  const daSecao = itens.filter(i => i.secao === secaoId);
+  const maior = NIVEIS.length - 1;
+  return {
+    total: daSecao.length,
+    perfeitos: daSecao.filter(i => i.nota === maior).length,
+    vendo: daSecao.filter(i => i.status === 'vendo').length,
+    porNota: Array.from({ length: maior }, (_, k) => maior - k)
+      .map(n => [n, daSecao.filter(i => i.nota === n).length])
+      .filter(([, qtd]) => qtd > 0),
+  };
+}
