@@ -1,9 +1,9 @@
 // Formulário de adicionar/editar um item.
-import { SECOES, NIVEIS, statusDaSecao, regraNota, validarItem, novoId } from './regras.js';
+import { SECOES, NIVEIS, STATUS, regraNota, validarItem, novoId } from './regras.js';
 
 // Monta o item a partir dos valores crus do formulário (função pura).
 export function itemDoFormulario(valores, original, agoraIso) {
-  const status = valores.status;
+  const status = valores.status || null; // "Nenhuma" vem vazio
   const notaTexto = String(valores.nota ?? '');
   return {
     id: original ? original.id : novoId(),
@@ -57,10 +57,8 @@ export function abrirFormulario({ item, secaoAtual, aoSalvar, aoExcluir }) {
   }
 
   function desenharStatus() {
-    const statusAtual = valorDe('status');
-    $('#op-status').innerHTML = pilulas('status', statusDaSecao(valorDe('secao')).map(s => ({ valor: s.id, texto: s.rotulo })));
-    marcar('status', statusAtual); // se não existe na nova seção, fica desmarcado
-    desenharNota();
+    const opcoes = [{ valor: '', texto: 'Nenhuma' }, ...STATUS.map(s => ({ valor: s.id, texto: s.rotulo }))];
+    $('#op-status').innerHTML = pilulas('status', opcoes);
   }
 
   function voltarExcluir() {
@@ -101,14 +99,13 @@ export function abrirFormulario({ item, secaoAtual, aoSalvar, aoExcluir }) {
   marcar('secao', item ? item.secao : secaoAtual);
   $('#campo-nome').value = item ? item.nome : '';
   desenharStatus();
-  marcar('status', item ? item.status : 'terminei');
+  marcar('status', item?.status ?? '');
   desenharNota();
   if (item && item.nota) marcar('nota', String(item.nota));
   excluir.hidden = !item;
   voltarExcluir();
 
   // Eventos (atribuídos por propriedade pra não acumular a cada abertura)
-  $('#op-secao').onchange = desenharStatus;
   $('#op-status').onchange = desenharNota;
   $('#cancelar-item').onclick = () => { if (!ocupado) dialogo.close(); };
   dialogo.oncancel = (e) => { if (ocupado) e.preventDefault(); };

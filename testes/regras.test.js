@@ -1,50 +1,50 @@
 import { teste, igual, verdade } from './mini.js';
 import * as R from '../js/regras.js';
 
-const base = { id: 'a1', nome: 'X', secao: 'animes', status: 'terminei', nota: 5, criadoEm: '2026-12-27T22:00:00Z' };
+const base = { id: 'a1', nome: 'X', secao: 'animes', status: null, nota: 5, criadoEm: '2026-12-27T22:00:00Z' };
 
 teste('escala de 6 níveis', () => {
   igual(R.NIVEIS.slice(1), ['péssimo', 'ruim', 'ok', 'bom', 'ótimo', '★ perfeito']);
 });
 
-teste('status de jogos tem Sem fim e rótulos de jogo', () => {
-  igual(R.statusDaSecao('jogos').map(s => s.rotulo), ['Jogando', 'Terminei', 'Sem fim', 'Quero jogar', 'Larguei']);
-  igual(R.statusDaSecao('filmes').map(s => s.rotulo), ['Vendo', 'Terminei', 'Quero ver', 'Larguei']);
-  igual([R.rotuloStatus('jogos', 'quero'), R.rotuloStatus('series', 'vendo')], ['Quero jogar', 'Vendo']);
+teste('só duas etiquetas, iguais em todas as seções', () => {
+  igual(R.STATUS.map(s => s.rotulo), ['Parcial', 'Futuramente']);
+  igual([R.rotuloStatus('parcial'), R.rotuloStatus('futuramente'), R.rotuloStatus(null)], ['Parcial', 'Futuramente', '']);
 });
 
 teste('regras de nota', () => {
-  igual(['terminei', 'semfim', 'vendo', 'larguei', 'quero'].map(R.regraNota), ['obrigatoria', 'obrigatoria', 'opcional', 'opcional', 'nenhuma']);
+  igual([null, 'parcial', 'futuramente'].map(R.regraNota), ['obrigatoria', 'opcional', 'nenhuma']);
 });
 
 teste('validarItem aceita item válido sem ano', () => {
   igual(R.validarItem(base), []);
   igual(R.validarItem({ ...base, nota: 6 }), []);
-  igual(R.validarItem({ ...base, status: 'quero', nota: null }), []);
+  igual(R.validarItem({ ...base, status: 'futuramente', nota: null }), []);
+  igual(R.validarItem({ ...base, status: 'parcial', nota: null }), []);
 });
 
 teste('validarItem recusa o que a spec proíbe', () => {
   verdade(R.validarItem({ ...base, nome: '   ' }).length > 0, 'nome vazio');
-  verdade(R.validarItem({ ...base, nota: null }).length > 0, 'terminei sem nota');
+  verdade(R.validarItem({ ...base, nota: null }).length > 0, 'sem etiqueta e sem nota');
   verdade(R.validarItem({ ...base, nota: 7 }).length > 0, 'nota fora de 1..6');
   verdade(R.validarItem({ ...base, nota: 0 }).length > 0, 'nota zero');
-  verdade(R.validarItem({ ...base, status: 'semfim' }).length > 0, 'semfim fora de jogos');
-  verdade(R.validarItem({ ...base, status: 'quero', nota: 3 }).length > 0, 'quero com nota');
+  verdade(R.validarItem({ ...base, status: 'larguei' }).length > 0, 'etiqueta antiga');
+  verdade(R.validarItem({ ...base, status: 'futuramente', nota: 3 }).length > 0, 'futuramente com nota');
 });
 
 teste('ordenarSecao: nota desc, empate A–Z, sem nota no fim pelo mais recente', () => {
   const it = (nome, status, nota, criadoEm = '2026-01-01T00:00:00Z') => ({ ...base, id: nome, secao: 'jogos', nome, status, nota, criadoEm });
   const r = R.ordenarSecao([
-    it('Celeste', 'larguei', 3),
-    it('quero velho', 'quero', null, '2026-01-01T00:00:00Z'),
-    it('Minecraft', 'semfim', 6),
-    it('vendo sem nota', 'vendo', null, '2026-03-01T00:00:00Z'),
-    it('Balatro', 'larguei', 3),
-    it('Hades', 'terminei', 5),
-    it('quero novo', 'quero', null, '2026-06-01T00:00:00Z'),
+    it('Celeste', 'parcial', 3),
+    it('futuro velho', 'futuramente', null, '2026-01-01T00:00:00Z'),
+    it('Minecraft', null, 6),
+    it('parcial sem nota', 'parcial', null, '2026-03-01T00:00:00Z'),
+    it('Balatro', 'parcial', 3),
+    it('Hades', null, 5),
+    it('futuro novo', 'futuramente', null, '2026-06-01T00:00:00Z'),
     { ...base, nome: 'Outra seção', nota: 6 },
   ], 'jogos');
-  igual(r.map(i => i.nome), ['Minecraft', 'Hades', 'Balatro', 'Celeste', 'quero novo', 'vendo sem nota', 'quero velho']);
+  igual(r.map(i => i.nome), ['Minecraft', 'Hades', 'Balatro', 'Celeste', 'futuro novo', 'parcial sem nota', 'futuro velho']);
 });
 
 teste('primeiraSecaoComItens', () => {
@@ -99,10 +99,10 @@ teste('outrasSecoes conta onde mais a busca acha', () => {
   igual(R.outrasSecoes(itens, '', 'jogos'), []);
 });
 
-teste('resumoSecao conta total, perfeitos, vendo e notas', () => {
+teste('resumoSecao conta total e perfeitos da seção', () => {
   const it = (id, status, nota) => ({ ...base, id, secao: 'jogos', status, nota });
-  const r = R.resumoSecao([it('1', 'terminei', 6), it('2', 'vendo', 5), it('3', 'vendo', null), it('4', 'larguei', 5), it('5', 'quero', null), { ...base, secao: 'animes', nota: 6 }], 'jogos');
-  igual([r.total, r.perfeitos, r.vendo], [5, 1, 2]);
+  const r = R.resumoSecao([it('1', null, 6), it('2', 'parcial', 5), it('3', 'futuramente', null), { ...base, secao: 'animes', nota: 6 }], 'jogos');
+  igual(r, { total: 3, perfeitos: 1 });
 });
 
 teste('secaoVizinha anda pelas abas sem dar a volta', () => {

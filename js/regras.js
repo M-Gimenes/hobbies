@@ -9,29 +9,16 @@ export const SECOES = [
 
 export const NIVEIS = ['', 'péssimo', 'ruim', 'ok', 'bom', 'ótimo', '★ perfeito'];
 
-const STATUS_GERAL = [
-  { id: 'vendo', rotulo: 'Vendo' },
-  { id: 'terminei', rotulo: 'Terminei' },
-  { id: 'quero', rotulo: 'Quero ver' },
-  { id: 'larguei', rotulo: 'Larguei' },
+// Etiquetas de status, iguais em todas as seções. Sem etiqueta = status null.
+export const STATUS = [
+  { id: 'parcial', rotulo: 'Parcial' },
+  { id: 'futuramente', rotulo: 'Futuramente' },
 ];
-
-const STATUS_JOGOS = [
-  { id: 'vendo', rotulo: 'Jogando' },
-  { id: 'terminei', rotulo: 'Terminei' },
-  { id: 'semfim', rotulo: 'Sem fim' },
-  { id: 'quero', rotulo: 'Quero jogar' },
-  { id: 'larguei', rotulo: 'Larguei' },
-];
-
-export function statusDaSecao(secaoId) {
-  return secaoId === 'jogos' ? STATUS_JOGOS : STATUS_GERAL;
-}
 
 export function regraNota(status) {
-  if (status === 'terminei' || status === 'semfim') return 'obrigatoria';
-  if (status === 'vendo' || status === 'larguei') return 'opcional';
-  return 'nenhuma';
+  if (status === 'parcial') return 'opcional';
+  if (status === 'futuramente') return 'nenhuma';
+  return 'obrigatoria';
 }
 
 export function validarItem(item) {
@@ -39,20 +26,20 @@ export function validarItem(item) {
   if (typeof item.id !== 'string' || !item.id) erros.push('Item sem id.');
   if (typeof item.nome !== 'string' || !item.nome.trim()) erros.push('Escreva o nome.');
   if (!SECOES.some(s => s.id === item.secao)) erros.push('Escolha uma seção.');
-  if (!statusDaSecao(item.secao).some(s => s.id === item.status)) erros.push('Escolha um status válido pra essa seção.');
+  if (item.status !== null && !STATUS.some(s => s.id === item.status)) erros.push('Escolha uma etiqueta válida.');
 
   const regra = regraNota(item.status);
   const notaValida = Number.isInteger(item.nota) && item.nota >= 1 && item.nota < NIVEIS.length;
   if (regra === 'obrigatoria' && !notaValida) erros.push('Escolha uma nota.');
   if (regra === 'opcional' && item.nota !== null && !notaValida) erros.push('Nota inválida.');
-  if (regra === 'nenhuma' && item.nota !== null) erros.push('Esse status não leva nota.');
+  if (regra === 'nenhuma' && item.nota !== null) erros.push('Futuramente não leva nota.');
 
   if (typeof item.criadoEm !== 'string' || !item.criadoEm) erros.push('Item sem data de criação.');
   return erros;
 }
 
-export function rotuloStatus(secaoId, status) {
-  return statusDaSecao(secaoId).find(s => s.id === status)?.rotulo ?? '';
+export function rotuloStatus(status) {
+  return STATUS.find(s => s.id === status)?.rotulo ?? '';
 }
 
 // Lista da seção: com nota primeiro (maior nota, depois A–Z); sem nota no fim (mais recente primeiro).
@@ -151,7 +138,6 @@ export function resumoSecao(itens, secaoId) {
   return {
     total: daSecao.length,
     perfeitos: daSecao.filter(i => i.nota === maior).length,
-    vendo: daSecao.filter(i => i.status === 'vendo').length,
   };
 }
 

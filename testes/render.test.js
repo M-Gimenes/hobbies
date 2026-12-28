@@ -2,18 +2,18 @@ import { teste, igual, verdade } from './mini.js';
 import { htmlSecao, htmlResumo, htmlTambem, escapar } from '../js/render.js';
 
 const doc = (html) => new DOMParser().parseFromString(`<div>${html}</div>`, 'text/html');
-const it = (o) => ({ id: 'x', nome: 'Hades', secao: 'jogos', status: 'terminei', nota: 5, criadoEm: '2026-12-27T22:00:00Z', ...o });
+const it = (o) => ({ id: 'x', nome: 'Hades', secao: 'jogos', status: null, nota: 5, criadoEm: '2026-12-27T22:00:00Z', ...o });
 
 teste('uma lista só, na ordem da nota, sem grupos', () => {
-  const d = doc(htmlSecao([it({ id: '1', nome: 'Quero', status: 'quero', nota: null }), it({ id: '2', nome: 'Bom', nota: 4 }), it({ id: '3', nome: 'Mine', status: 'semfim', nota: 6 })], 'jogos', { logado: false }));
+  const d = doc(htmlSecao([it({ id: '1', nome: 'Quero', status: 'futuramente', nota: null }), it({ id: '2', nome: 'Bom', nota: 4 }), it({ id: '3', nome: 'Mine', nota: 6 })], 'jogos', { logado: false }));
   igual(d.querySelectorAll('ul.lista').length, 1);
   igual(d.querySelectorAll('h2, section').length, 0);
   igual([...d.querySelectorAll('li.item a.titulo')].map(a => a.textContent), ['Mine', 'Bom', 'Quero']);
 });
 
 teste('linha: etiqueta de status e de nota, link do Google', () => {
-  const li = doc(htmlSecao([it({})], 'jogos', { logado: false })).querySelector('li.item');
-  igual(li.querySelector('.status').textContent, 'Terminei');
+  const li = doc(htmlSecao([it({ status: 'parcial' })], 'jogos', { logado: false })).querySelector('li.item');
+  igual(li.querySelector('.status').textContent, 'Parcial');
   igual(li.querySelector('.nota').className, 'nota n5');
   igual(li.querySelector('.nota').textContent, 'ótimo');
   igual(li.querySelector('a.titulo').getAttribute('href'), 'https://www.google.com/search?q=Hades%20jogo');
@@ -21,14 +21,15 @@ teste('linha: etiqueta de status e de nota, link do Google', () => {
 });
 
 teste('sem nota mostra só o status; nada de ano', () => {
-  const d = doc(htmlSecao([it({ status: 'quero', nota: null })], 'jogos', { logado: false }));
-  igual(d.querySelector('.status').textContent, 'Quero jogar');
+  const d = doc(htmlSecao([it({ status: 'futuramente', nota: null })], 'jogos', { logado: false }));
+  igual(d.querySelector('.status').textContent, 'Futuramente');
   igual(d.querySelectorAll('.nota').length, 0);
   igual(d.querySelectorAll('.ano').length, 0);
 });
 
-teste('rótulo de status depende da seção', () => {
-  igual(doc(htmlSecao([it({ secao: 'filmes', status: 'vendo', nota: null })], 'filmes', { logado: false })).querySelector('.status').textContent, 'Vendo');
+teste('sem etiqueta não desenha a etiqueta de status', () => {
+  const li = doc(htmlSecao([it({})], 'jogos', { logado: false })).querySelector('li.item');
+  igual([li.querySelectorAll('.status').length, li.querySelectorAll('.nota').length], [0, 1]);
 });
 
 teste('lápis só logado', () => {
@@ -70,10 +71,10 @@ teste('linhas levam o índice da cascata (até 18)', () => {
 });
 
 teste('resumo: números com singular/plural', () => {
-  const d = doc(htmlResumo({ total: 1, perfeitos: 1, vendo: 0 }, 'jogos'));
-  igual([...d.querySelectorAll('.numeros span')].map(s => s.textContent), ['1jogo', '1perfeito', '0jogando agora']);
-  const d2 = doc(htmlResumo({ total: 33, perfeitos: 2, vendo: 3 }, 'animes'));
-  igual([...d2.querySelectorAll('.numeros span')].map(s => s.textContent), ['33animes', '2perfeitos', '3vendo agora']);
+  const d = doc(htmlResumo({ total: 1, perfeitos: 1 }, 'jogos'));
+  igual([...d.querySelectorAll('.numeros span')].map(s => s.textContent), ['1jogo', '1perfeito']);
+  const d2 = doc(htmlResumo({ total: 33, perfeitos: 2 }, 'animes'));
+  igual([...d2.querySelectorAll('.numeros span')].map(s => s.textContent), ['33animes', '2perfeitos']);
 });
 
 teste('também tem em: um botão por seção, com "e" no fim', () => {

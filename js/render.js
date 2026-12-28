@@ -17,13 +17,14 @@ function destacar(nome, busca) {
 }
 
 function linha(item, logado, indice, busca) {
+  const status = item.status ? `<span class="status">${rotuloStatus(item.status)}</span>` : '';
   const nota = item.nota ? `<span class="nota n${item.nota}">${NIVEIS[item.nota]}</span>` : '';
   const editar = logado
     ? `<button class="editar" type="button" data-id="${escapar(item.id)}" aria-label="Editar ${escapar(item.nome)}">${ICONE_LAPIS}</button>`
     : '';
   return `<li class="item" data-id="${escapar(item.id)}" style="--i:${Math.min(indice, 18)}">`
     + `<a class="titulo" href="${escapar(urlGoogle(item))}" target="_blank" rel="noopener">${destacar(item.nome, busca)}</a>`
-    + `<span class="meta"><span class="status">${rotuloStatus(item.secao, item.status)}</span>${nota}${editar}</span></li>`;
+    + `<span class="meta">${status}${nota}${editar}</span></li>`;
 }
 
 export function htmlSecao(itens, secaoId, { logado, busca = '' }) {
@@ -38,11 +39,10 @@ export function htmlSecao(itens, secaoId, { logado, busca = '' }) {
 }
 
 export function htmlResumo(resumo, secaoId) {
-  const { total, perfeitos, vendo } = resumo;
+  const { total, perfeitos } = resumo;
   return `<div class="numeros">`
     + `<span><b>${total}</b>${total === 1 ? SINGULAR[secaoId] : PLURAL[secaoId]}</span>`
-    + `<span><b>${perfeitos}</b>${perfeitos === 1 ? 'perfeito' : 'perfeitos'}</span>`
-    + `<span><b>${vendo}</b>${rotuloStatus(secaoId, 'vendo').toLowerCase()} agora</span></div>`;
+    + `<span><b>${perfeitos}</b>${perfeitos === 1 ? 'perfeito' : 'perfeitos'}</span></div>`;
 }
 
 export function htmlTambem(outras) {

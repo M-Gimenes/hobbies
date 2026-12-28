@@ -5,7 +5,7 @@ import { validarItem } from '../js/regras.js';
 // continuar verde depois que a lista mudar pelo site.
 const real = await (await fetch('../dados.json?t=' + Date.now())).json();
 const editado = {
-  itens: [...real.itens, { id: 'zz999999', nome: 'Teste', secao: 'filmes', status: 'terminei', nota: 4, criadoEm: '2026-12-28T10:00:00Z' }],
+  itens: [...real.itens, { id: 'zz999999', nome: 'Teste', secao: 'filmes', status: null, nota: 4, criadoEm: '2026-12-28T10:00:00Z' }],
 };
 const CAMPOS = ['id', 'nome', 'secao', 'status', 'nota', 'criadoEm'];
 
