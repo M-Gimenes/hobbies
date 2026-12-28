@@ -46,7 +46,6 @@ function mostrar(trocouDeAba = false) {
   const secao = SECOES.find(s => s.id === estado.secao);
   document.body.dataset.secao = secao.id;
   document.querySelectorAll('.abas button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.secao === secao.id)));
-  posicionarIndicador();
 
   const resumo = resumoSecao(estado.itens, secao.id);
   $('#resumo').innerHTML = resumo.total ? htmlResumo(resumo, secao.id) : '';
@@ -72,6 +71,7 @@ function mostrar(trocouDeAba = false) {
 
   $('#adicionar').hidden = !estado.token;
   $('#entrar').textContent = estado.token ? 'Sair' : 'Entrar';
+  posicionarIndicador(); // no fim: a lista nova pode mudar a barra de rolagem e a largura
 }
 
 // Põe o sublinhado embaixo da aba ativa. Só desliza depois da primeira vez.
@@ -129,25 +129,41 @@ function montarAbas() {
 
 function ligarBusca() {
   const campo = $('#busca');
-  const buscar = (texto) => {
-    campo.value = texto;
-    estado.busca = texto;
-    mostrar();
+  let timerAnuncio = null;
+  // Leitor de tela ouve só quantos acharam, não a lista inteira a cada tecla.
+  const anunciar = () => {
+    clearTimeout(timerAnuncio);
+    timerAnuncio = setTimeout(() => {
+      const qtd = document.querySelectorAll('#lista li.item').length;
+      $('#anuncio').textContent = !estado.busca.trim() ? ''
+        : qtd ? `${qtd} ${qtd === 1 ? 'resultado' : 'resultados'}` : $('#lista .vazio')?.textContent ?? '';
+    }, 500);
   };
-  campo.addEventListener('input', () => buscar(campo.value));
+  const buscar = () => {
+    estado.busca = campo.value;
+    mostrar();
+    anunciar();
+  };
+  const limpar = () => {
+    campo.value = '';
+    buscar();
+  };
+  campo.addEventListener('input', buscar);
   campo.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && campo.value) {
       e.preventDefault();
-      buscar('');
+      limpar();
     }
   });
   $('#limpar-busca').addEventListener('click', () => {
-    buscar('');
+    limpar();
     campo.focus();
   });
   $('#tambem').addEventListener('click', (e) => {
     const botao = e.target.closest('button[data-ir]');
-    if (botao) location.hash = botao.dataset.ir;
+    if (!botao) return;
+    location.hash = botao.dataset.ir;
+    campo.focus(); // o botão some ao redesenhar; o foco volta pra busca
   });
   // Tecla / vai direto pra busca (fora de campos e diálogos).
   document.addEventListener('keydown', (e) => {

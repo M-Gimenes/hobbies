@@ -49,6 +49,7 @@ body[data-secao="animes"] { --accent: #be185d; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 [hidden] { display: none !important; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .wrap { max-width: 620px; margin: 0 auto; padding: 72px 20px 120px; }
 
@@ -108,7 +109,7 @@ h1:hover + .orn path:last-child, .orn:hover path:last-child { transform: rotate(
 }
 .busca input::placeholder { color: var(--muted); opacity: 1; }
 .busca input:hover { border-color: var(--line-forte); }
-.busca input:focus-visible { outline: none; border-radius: 999px; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
+.busca input:focus-visible { outline: 2px solid transparent; border-radius: 999px; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
 .busca input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
 .limpar {
   position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
@@ -146,9 +147,9 @@ mark { background: color-mix(in srgb, var(--accent) 18%, transparent); color: in
 .titulo:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* Duas etiquetas do mesmo tamanho, em colunas fixas: status e nota */
-.meta { display: grid; grid-template-columns: 96px 96px; gap: 8px; align-items: center; flex: none; }
+.meta { display: grid; grid-template-columns: 100px 100px; gap: 8px; align-items: center; flex: none; }
 .status, .nota {
-  font-size: 11.5px; font-weight: 600; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; padding: 4px 6px 5px;
+  font-size: 11px; font-weight: 600; line-height: 1.3; letter-spacing: .05em; text-transform: uppercase; padding: 4px 5px 5px;
   border: 1px solid transparent; border-radius: 999px; white-space: nowrap; text-align: center;
 }
 .meta .status { grid-column: 1; border-color: var(--line-forte); color: var(--ink); }
@@ -246,8 +247,8 @@ dialog h2 {
   h1 { font-size: 44px; }
   .abas { gap: 6px 22px; }
   .item { gap: 10px; }
-  .meta { grid-template-columns: 84px 84px; gap: 6px; }
-  .status, .nota { font-size: 10.5px; letter-spacing: .04em; padding-inline: 4px; }
+  .meta { grid-template-columns: 88px 88px; gap: 6px; }
+  .status, .nota { font-size: 10px; letter-spacing: .03em; padding-inline: 4px; }
   .numeros { gap: 6px 26px; }
   .numeros b { font-size: 28px; }
   .busca { margin-top: 26px; }

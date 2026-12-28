@@ -109,3 +109,11 @@ teste('secaoVizinha anda pelas abas sem dar a volta', () => {
   igual([R.secaoVizinha('jogos', 1), R.secaoVizinha('jogos', -1)], ['animes', 'series']);
   igual([R.secaoVizinha('animes', 1), R.secaoVizinha('filmes', -1)], [null, null]);
 });
+
+teste('busca ignora pontuação e acento solto', () => {
+  const itens = ['GTA: 5', 'Counter-Strike Go/2', 'Hades'].map((nome, k) => ({ ...base, id: String(k), nome }));
+  igual(R.filtrarPorNome(itens, 'gta 5').map(i => i.nome), ['GTA: 5']);
+  igual(R.filtrarPorNome(itens, 'counter strike').map(i => i.nome), ['Counter-Strike Go/2']);
+  igual(R.trechoEncontrado('GTA: 5', 'gta 5'), [0, 6]);
+  igual(R.outrasSecoes([{ ...base, secao: 'animes' }], '´', 'jogos'), []);
+});

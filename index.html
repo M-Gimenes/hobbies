@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>document.body.dataset.secao = location.hash.slice(1); // cor da aba já na primeira pintura</script>
 <div class="wrap">
   <header>
     <h1>Hobbies</h1>
@@ -39,7 +40,8 @@
     <button id="limpar-busca" class="limpar" type="button" aria-label="Limpar busca" hidden>×</button>
   </div>
 
-  <main id="lista" aria-live="polite"></main>
+  <main id="lista"></main>
+  <p id="anuncio" class="so-leitor" role="status"></p>
   <p id="tambem" class="tambem" hidden></p>
 
   <footer>

@@ -103,24 +103,29 @@ export function mensagemCommit(acao, item) {
 
 // ---------- Busca ----------
 
+// Sem acento, minúsculo, pontuação vira espaço e espaços repetidos viram um.
 export function normalizar(texto) {
-  return String(texto).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  return String(texto).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+    .replace(/[\p{P}\p{S}]/gu, ' ').replace(/\s+/g, ' ');
 }
 
+const alvoDaBusca = (busca) => normalizar(busca ?? '').trim();
+
 export function filtrarPorNome(itens, busca) {
-  const alvo = normalizar(String(busca ?? '').trim());
+  const alvo = alvoDaBusca(busca);
   return alvo ? itens.filter(i => normalizar(i.nome).includes(alvo)) : itens;
 }
 
 // Posição [início, fim) do trecho buscado no nome original, mesmo com acentos.
 export function trechoEncontrado(nome, busca) {
-  const alvo = normalizar(String(busca ?? '').trim());
+  const alvo = alvoDaBusca(busca);
   if (!alvo) return null;
   let plano = '';
   const origem = [];
   let pos = 0;
   for (const ch of nome) {
-    const n = normalizar(ch);
+    let n = normalizar(ch);
+    if (n === ' ' && plano.endsWith(' ')) n = '';
     for (let k = 0; k < n.length; k++) origem.push(pos);
     plano += n;
     pos += ch.length;
@@ -131,7 +136,7 @@ export function trechoEncontrado(nome, busca) {
 }
 
 export function outrasSecoes(itens, busca, secaoAtual) {
-  if (!String(busca ?? '').trim()) return [];
+  if (!alvoDaBusca(busca)) return [];
   return SECOES
     .filter(s => s.id !== secaoAtual)
     .map(s => ({ id: s.id, nome: s.nome, total: filtrarPorNome(itens.filter(i => i.secao === s.id), busca).length }))
