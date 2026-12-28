@@ -8,8 +8,8 @@ teste('escala de 6 níveis', () => {
 });
 
 teste('só duas etiquetas, iguais em todas as seções', () => {
-  igual(R.STATUS.map(s => s.rotulo), ['Parcial', 'Futuramente']);
-  igual([R.rotuloStatus('parcial'), R.rotuloStatus('futuramente'), R.rotuloStatus(null)], ['Parcial', 'Futuramente', '']);
+  igual(R.STATUS.map(s => s.rotulo), ['Parcial', 'Na lista']);
+  igual([R.rotuloStatus('parcial'), R.rotuloStatus('futuramente'), R.rotuloStatus(null)], ['Parcial', 'Na lista', '']);
 });
 
 teste('regras de nota', () => {

@@ -12,7 +12,7 @@ export const NIVEIS = ['', 'péssimo', 'ruim', 'ok', 'bom', 'ótimo', '★ perfe
 // Etiquetas de status, iguais em todas as seções. Sem etiqueta = status null.
 export const STATUS = [
   { id: 'parcial', rotulo: 'Parcial' },
-  { id: 'futuramente', rotulo: 'Futuramente' },
+  { id: 'futuramente', rotulo: 'Na lista' }, // id antigo mantido pra não mexer nos dados
 ];
 
 export function regraNota(status) {
@@ -32,7 +32,7 @@ export function validarItem(item) {
   const notaValida = Number.isInteger(item.nota) && item.nota >= 1 && item.nota < NIVEIS.length;
   if (regra === 'obrigatoria' && !notaValida) erros.push('Escolha uma nota.');
   if (regra === 'opcional' && item.nota !== null && !notaValida) erros.push('Nota inválida.');
-  if (regra === 'nenhuma' && item.nota !== null) erros.push('Futuramente não leva nota.');
+  if (regra === 'nenhuma' && item.nota !== null) erros.push('"Na lista" não leva nota.');
 
   if (typeof item.criadoEm !== 'string' || !item.criadoEm) erros.push('Item sem data de criação.');
   return erros;

@@ -22,7 +22,7 @@ teste('linha: etiqueta de status e de nota, link do Google', () => {
 
 teste('sem nota mostra só o status; nada de ano', () => {
   const d = doc(htmlSecao([it({ status: 'futuramente', nota: null })], 'jogos', { logado: false }));
-  igual(d.querySelector('.status').textContent, 'Futuramente');
+  igual(d.querySelector('.status').textContent, 'Na lista');
   igual(d.querySelectorAll('.nota').length, 0);
   igual(d.querySelectorAll('.ano').length, 0);
 });

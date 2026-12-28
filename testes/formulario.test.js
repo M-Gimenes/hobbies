@@ -19,7 +19,7 @@ teste('editar mantém id e criadoEm', () => {
   igual([i.id, i.criadoEm], ['abc12345', '2026-01-01T00:00:00Z']);
 });
 
-teste('Futuramente descarta a nota', () => {
+teste('Na lista descarta a nota', () => {
   const i = itemDoFormulario(v({ status: 'futuramente' }), null, agora);
   igual(i.nota, null);
   igual(validarItem(i), []);
