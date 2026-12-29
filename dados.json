@@ -807,6 +807,14 @@
       "status": "parcial",
       "nota": 2,
       "criadoEm": "2026-12-29T00:28:19.237Z"
+    },
+    {
+      "id": "6txhv9x3",
+      "nome": "Overcooked!",
+      "secao": "jogos",
+      "status": null,
+      "nota": 4,
+      "criadoEm": "2026-12-29T00:28:56.134Z"
     }
   ]
 }
