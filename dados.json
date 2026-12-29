@@ -783,6 +783,14 @@
       "status": "parcial",
       "nota": 4,
       "criadoEm": "2026-12-28T03:40:27.446Z"
+    },
+    {
+      "id": "csvvu9ux",
+      "nome": "Battlerite",
+      "secao": "jogos",
+      "status": null,
+      "nota": 3,
+      "criadoEm": "2026-12-29T00:27:09.843Z"
     }
   ]
 }
